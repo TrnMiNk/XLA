@@ -1,0 +1,18 @@
+\documentclass[../BTL.tex]{subfiles}
+\begin{document}
+\section{Danh sách ảnh thử nghiệm và nhãn}
+Bảng~\ref{tab:pl_images} liệt kê 15 ảnh của tập thử nghiệm kèm loại ảnh, nhãn chuỗi, trạng thái nhãn và nguồn. Ảnh có nhãn ``chưa xác nhận'' cần được người thực hiện kiểm tra lại trước khi dùng cho kết luận chính thức. Mười ảnh từ Wikimedia Commons được dùng theo giấy phép ghi trong bảng, tên tác giả được ghi trên trang gốc của từng tệp. Năm ảnh \texttt{xemau*} chưa có nguồn và giấy phép được ghi nhận.
+
+\input{Chuong/bang_phu_luc}
+
+\section{Chuỗi OCR theo từng ảnh}
+Bảng~\ref{tab:pl_ocr} cho thấy chuỗi do phiên bản P2 trả về cho 11 ảnh cắt trong bốn phiên bản đầu vào, đặt cạnh nhãn tương ứng; đây là dữ liệu gốc của các Bảng~\ref{tab:ocr} và~\ref{tab:ocr5}. Bảng~\ref{tab:pl_ocr42} cho thấy chuỗi tương ứng của phiên bản cuối cùng P4.2, là dữ liệu gốc của các Bảng~\ref{tab:p42_count} và~\ref{tab:p42_cer}. Việc đối chiếu hai dạng chuẩn hóa (giữ dấu phân cách và chỉ giữ chữ, số) được thực hiện khi tính độ đo, còn bảng này không sửa đổi nội dung đầu ra.
+
+\input{Chuong/bang_phu_luc_p42}
+
+\input{Chuong/phu_luc_p2_phan_tich}
+
+\section{Tái lập thực nghiệm}
+\sloppy
+Toàn bộ số liệu trong Chương~\ref{chapter:Experiment} có thể được tạo lại từ mã nguồn của dự án. Sau khi tạo môi trường ảo Python và cài đặt các thư viện trong tệp \texttt{requirements.txt}, trọng số YOLOv8 được tải về thư mục \texttt{models} đúng revision và giá trị băm ghi trong tệp \texttt{docs/\allowbreak MODEL.md}. Lệnh \texttt{python backend/\allowbreak run\_\allowbreak eval.py} chạy lại phần đánh giá và ghi các tệp CSV cùng ba biểu đồ vào thư mục \texttt{outputs/p2}; hai lần chạy liên tiếp cho kết quả trùng khớp ở mọi cột không phải thời gian. Phiên bản P4.2 được chạy bằng lệnh \texttt{python backend/\allowbreak run\_\allowbreak eval.py p42}; thư mục \texttt{outputs/p2} (P2) và \texttt{outputs/p41} (P4.1) được giữ nguyên để đối chiếu, và ảnh cùng dữ liệu chẩn đoán nằm trong \texttt{outputs/p42/diag}. Ứng dụng giao diện được khởi động bằng lệnh \texttt{python -m streamlit run frontend/\allowbreak app.py} từ thư mục gốc của dự án. Các hình của mục thử nghiệm P4.2 được tạo lại bằng \texttt{make\_\allowbreak figs\_\allowbreak p42.py} và bảng bằng \texttt{make\_\allowbreak tables\_\allowbreak p42.py}. Các hình còn lại được tạo lại bằng \texttt{make\_\allowbreak figs.py} và bảng phụ lục bằng \texttt{make\_\allowbreak tables.py} trong thư mục báo cáo.
+\end{document}

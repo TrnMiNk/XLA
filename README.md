@@ -1,65 +1,62 @@
-# PLATE VISION — Nhận diện biển số xe Việt Nam
+# Nhận diện biển số xe Việt Nam (PTIT – Xử lý ảnh)
 
-Ứng dụng nhận diện biển số xe từ ảnh tĩnh, làm trong bài tập lớn môn **Xử lý ảnh** (PTIT).
+MVP: ảnh tĩnh → vùng biển số (YOLOv8 / contour / ROI thủ công) → crop → tiền xử lý OpenCV → EasyOCR. Backend (P0) + giao diện Streamlit (P1).
 
-Luồng xử lý: tải ảnh → phát hiện biển số bằng **YOLOv8** → cắt vùng biển → tiền xử lý **OpenCV** (tách mặt biển, chỉnh nghiêng, phóng ảnh; gray/CLAHE/Otsu để so sánh) → **EasyOCR** → chuỗi và độ tin cậy. Giao diện **Streamlit** gọi trực tiếp module Python `backend`, không có REST API. Phương án dự phòng: phát hiện bằng contour hoặc chọn ROI thủ công; hai chế độ này luôn được gắn nhãn và không tự động thay thế khi YOLO thất bại.
-
-> **Giới hạn.** Chuỗi OCR hiển thị là kết quả của mô hình, **chưa được xác minh** với biển thật. EasyOCR là mô hình tổng quát, không huấn luyện riêng cho biển Việt Nam; YOLO được fine-tune trên dữ liệu không phải biển Việt Nam. Repository này không công bố độ chính xác tổng quát.
-
-## Cấu trúc
-
-```
-backend/     detection · preprocessing · recognition · pipeline · evaluation · run_eval · run_samples · tests/
-frontend/    app.py (Streamlit)
-.streamlit/  config.toml
-models/      nơi đặt checkpoint YOLO (không nằm trong Git)
-samples/     10 ảnh Wikimedia Commons + labels.csv + SOURCES.md (tác giả, giấy phép, thay đổi)
-outputs/     nơi script ghi kết quả khi chạy cục bộ (nội dung bị .gitignore)
-docs/        ARCHITECTURE.md, MODEL.md (nguồn, revision, SHA-256, giấy phép checkpoint)
-RELEASE_AUDIT.md   kiểm kê bản phát hành, dữ liệu không công bố, giới hạn tái lập
-```
-
-## Cài đặt và chạy (Windows PowerShell)
-
+## Cài đặt (Windows, PowerShell)
 ```powershell
-git clone https://github.com/TrnMiNk/XLA.git
-cd XLA
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+Thư viện: numpy, opencv-python, easyocr (kéo theo torch), streamlit, pandas, pytest. Lần chạy EasyOCR đầu tiên tải model, cần mạng.
+Đã thử với Python 3.13.7 (CLAUDE.md đề xuất 3.10–3.12).
 
-**Tải checkpoint YOLO** (đúng revision cố định) rồi kiểm SHA-256:
+## Checkpoint YOLO
+Tải trọng số theo `docs/MODEL.md` vào `models/plate_yolov8_best.pt` (không commit). Thiếu file thì giao diện ẩn chế độ YOLO.
 
+## Chạy
 ```powershell
-curl.exe -L -o models/plate_yolov8_best.pt https://huggingface.co/yasirfaizahmed/license-plate-object-detection/resolve/9d424473af93561ab1b765b99948923ec4509a89/best.pt
-(Get-FileHash models/plate_yolov8_best.pt -Algorithm SHA256).Hash
-# phải bằng D06657407970F80F1A12EB9F340661ECD003BBE44FF8FEAC3D5BC38845F11A94
-```
-
-Nếu hash khác, **xóa tệp và không chạy**: tệp `.pt` là pickle, có thể thực thi mã khi nạp. Chi tiết nguồn, giấy phép (trọng số Apache-2.0 theo model card; thư viện Ultralytics AGPL-3.0) và rủi ro trong `docs/MODEL.md`.
-
-**Chạy giao diện và kiểm thử** (từ thư mục gốc repository):
-
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run frontend/app.py
 .\.venv\Scripts\python.exe -m pytest backend/tests -q
 ```
+Ví dụ dùng pipeline (chế độ thủ công, ROI = toàn ảnh):
+```python
+import cv2
+from backend import pipeline
+img = cv2.imread("samples/hcm.jpg")
+r = pipeline.run(img, roi=(0, 0, img.shape[1], img.shape[0]))  # ROI thủ công
+print(r["mode"], r["ocr"])  # mặc định method="yolo"; method="contour" để dùng contour  # {raw, gray, enhanced, binary: (chuỗi, conf)}
+```
+Chạy từ thư mục gốc dự án. Giao diện: `..venvScriptspython.exe -m streamlit run frontend/app.py`.
 
-- Lần chạy EasyOCR đầu tiên tải mô hình nhận dạng nên cần mạng.
-- **Thiếu checkpoint:** giao diện ẩn chế độ "YOLO tự động" và hiện cảnh báo; chế độ Contour và ROI thủ công vẫn dùng được. `pipeline.run()` ở chế độ YOLO trả thông báo lỗi rõ ràng thay vì ném ngoại lệ. Các test cần checkpoint được đánh dấu `skipped`.
-- Thử nhanh: tải `samples/car_rear_vf8.jpg` lên giao diện, chọn "YOLO tự động" rồi bấm "Bắt đầu nhận diện". `samples/vf6.jpg` là ca không có biển (phải báo không phát hiện được).
+## Kết quả kiểm chứng phát hiện (P1.6) — thật, thủ công, chưa phải độ chính xác
+Chạy lại: `.\.venv\Scripts\python.exe backend/run_samples.py yolo` (hoặc `contour`) → `outputs/p16/` (ảnh có box, crop, `results_*.csv` gồm detection conf, OCR conf, thời gian). Lưới tham số: `outputs/p16/detect_grid.csv`.
 
-Đã chạy với Python 3.13.7, numpy 2.5.5, pandas 3.1.1, easyocr 1.7.2, torch 2.15.0 (CPU), ultralytics 8.4.215, streamlit 1.67.0, pytest 9.2.0. `requirements.txt` không ghim phiên bản.
+**15 ảnh trong `samples/`, YOLO mặc định (`conf=0.25`, `imgsz=640`), đối chiếu bằng mắt:**
+- Đúng, box nằm trên biển: **11** (10 ảnh ô tô nguyên chiếc: `car_*`, `xemau`–`xemau5`; 1 xe máy ở xa `street_motorbike_far`). Detection conf 0,70–0,88.
+- Bỏ sót: **2** — `hcm.jpg` (ảnh chỉ có biển, ngoài phân phối huấn luyện) và `motorbike_tilted.jpg` (xe máy, biển nghiêng nhiều, ở mọi `conf`/`imgsz` đã thử).
+- False positive: **1** — `car_showroom_vf8.jpg` (biển trưng bày ghi "VF8", conf 0,72; OCR đọc đúng chữ "VF8", nhưng đó không phải biển số).
+- Không biển, không báo nhầm: **1** — `vf6.jpg`.
+- Thời gian một ảnh sau khi nạp model (CPU, lần chạy đơn): YOLO ~0,03–0,09 s; cả pipeline (YOLO + 4 lần OCR) ~0,5–1 s (ảnh đầu tiên có thể ~3 s).
+- Contour (dự phòng) trên cùng bộ ảnh: luôn báo một vùng (kể cả `vf6`, `motorbike_tilted`), 4/11 ảnh ô tô có chuỗi OCR không rỗng (một là biển trưng bày "VF8"), còn lại rỗng — không dùng làm phương án chính.
 
-## Đánh giá (script) và giới hạn dữ liệu
+**Tham số thử (`detect_grid.csv`):** `conf` 0,10/0,25 × `imgsz` 640/960/1280. Trên 10 ảnh xe, `conf=0,10` không thêm phát hiện đúng nào; `imgsz=1280` thêm box thừa (vd. `car_front_vf8`: box thứ hai conf 0,50 ở mép trên ảnh) và vài box sai trên `hcm`; `imgsz=640/960` giống nhau trên ảnh xe. Giữ `conf=0,25, imgsz=640`. Không hạ ngưỡng để có thêm phát hiện.
+**Padding 0/5/10% quanh box:** không cải thiện nhất quán (5% giúp vài ảnh, làm sai `car_rear_angle_vf8`), box xe nguyên chiếc không bị cắt thiếu → không thêm padding.
+**Kiểm tra backend:** ảnh đọc bằng `cv2.imread` (BGR) và đưa thẳng cho Ultralytics (nhận BGR từ numpy); tọa độ box trả về theo ảnh gốc (đã xác nhận khớp biển khi vẽ lên), `clamp_box` giới hạn trong ảnh.
 
-`backend/run_eval.py` đo phát hiện (mức ảnh) và 4 phiên bản OCR trên `samples/labels.csv`; `backend/run_samples.py` chạy pipeline trên mọi ảnh trong `samples/`. Kết quả ghi vào `outputs/<thư mục con>/` và **không được Git theo dõi**.
+**OCR (bước yếu hơn):** đối chiếu bằng mắt trên 5 ảnh `xemau*` (ground truth tôi đọc: `60A-696.96`, `73A-149.53`, `37A-999.99`, `34A-345.67`, `30F-333.33`), OCR crop gốc cho `G0A-696.96`, `731114953`, `374999.99`, `1341.34567`, `B0F33333` → **0/5 đúng toàn chuỗi** (sai 1–4 ký tự, chủ yếu ký tự dễ nhầm 0/B/A/3 và dấu). Với `car_rear_vf8` EasyOCR đọc đúng `30K203.05` (conf 0,98). Đây là quan sát nhỏ, không phải số liệu đánh giá; đo chính thức ở P2.
+Detection confidence (YOLO) ≠ OCR confidence (EasyOCR) ≠ độ chính xác trên nhãn thật (chưa đo).
 
-Bản công khai chỉ gồm **10 ảnh có nguồn và giấy phép rõ ràng**. Bộ dữ liệu thử nghiệm gốc của bài tập lớn còn 5 ảnh khác chưa xác minh được quyền chia sẻ, nên **không được công bố**, cùng với báo cáo đầy đủ và các số liệu dựa trên bộ 15 ảnh. Vì vậy:
-- Không thể tái lập số liệu trong báo cáo từ repository này.
-- Chạy lại `run_eval.py` ở đây cho kết quả trên bộ 10 ảnh nhỏ, **không so sánh được** với số liệu của báo cáo; 1/6 nhãn trong đó chưa được xác nhận độc lập (`needs_user_confirmation`).
+## Đánh giá P2
+Xem `docs/EVALUATION_P2.md` (bảng số liệu, nguyên nhân lỗi, giới hạn). Kết quả: `outputs/p2/` (CSV + `ocr_variants.png`, `cer_per_image.png`, `examples.png`). Chạy lại: `.\.venv\Scripts\python.exe backend/run_eval.py`. Tóm tắt: YOLO P=0,92/R=0,85 trên 15 ảnh (mức ảnh, mắt kiểm tra, không IoU); OCR end-to-end 4–5/12; chưa có phương pháp tiền xử lý nào hơn crop gốc rõ ràng.
 
-## Dữ liệu và giấy phép
+## Cải thiện OCR (P4.1)
+Xem `docs/OCR_P41.md`: phóng crop trước OCR (EM chữ/số 4/11 → 7/11 trên crop gốc, trong mẫu), ghép dòng theo tâm Y, kiểm tra định dạng biển (không sửa ký tự). Kết quả P2 gốc giữ ở `outputs/p2/`, kết quả mới ở `outputs/p41/`.
 
-- Ảnh trong `samples/`: Wikimedia Commons, CC BY-SA 3.0/4.0. Tác giả, URL, giấy phép và thay đổi (thu nhỏ về rộng 1280 px) ghi trong `samples/SOURCES.md`; dùng lại phải ghi công và giữ giấy phép ShareAlike.
-- **Mã nguồn chưa được gán giấy phép**; chủ repository cần tự chọn (lưu ý Ultralytics là AGPL-3.0, tác động đến việc phân phối sản phẩm dùng nó).
+## Cải thiện OCR (P4.2)
+Xem `docs/OCR_P42.md`: tách mặt biển (bỏ tem/viền) + chỉnh nghiêng trước OCR; EM chữ/số 4/11 (P2) → 7/11 (P4.1) → 8/11 (P4.2) trên crop gốc, trong mẫu, chưa có tập kiểm độc lập; `xemau2` vẫn sai.
+
+## Giới hạn hiện tại
+- YOLO fine-tune trên dataset không phải Việt Nam; thử 15 ảnh: bỏ sót ảnh chỉ có biển và xe máy biển nghiêng, 1 false positive (biển trưng bày). Chưa đánh giá có nhãn bounding box.
+- OCR thường sai 1–4 ký tự trên biển Việt Nam (0/5 đúng toàn chuỗi trên `xemau*`).
+- Contour chỉ là phương án dự phòng, thường báo nhầm.
+- ROI thủ công gắn nhãn `manual`, không phải tự động.
+- Chưa đo độ chính xác trên bộ ảnh có nhãn.

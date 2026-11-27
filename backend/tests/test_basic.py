@@ -1,5 +1,4 @@
 import numpy as np
-import pytest
 from backend import detection, preprocessing, recognition, pipeline
 
 
@@ -20,13 +19,6 @@ def test_preprocess_keeps_input_and_shapes():
     assert (img == before).all() and set(s) == {"gray", "enhanced", "binary"}
 
 
-def test_missing_checkpoint_reports_error(monkeypatch, tmp_path):
-    monkeypatch.setattr(detection, "YOLO_WEIGHTS", tmp_path / "khong_ton_tai.pt")
-    r = pipeline.run(np.zeros((100, 100, 3), np.uint8))
-    assert r["error"] and "checkpoint" in r["error"]
-
-
-@pytest.mark.skipif(not detection.yolo_available(), reason="thiếu models/plate_yolov8_best.pt")
 def test_pipeline_fails_cleanly():
     assert pipeline.run(None)["error"]
     blank = np.zeros((100, 100, 3), np.uint8)
@@ -119,6 +111,4 @@ def test_ocr_regression_on_real_crops():
         box = detection.detect_yolo(img)[0]
         return recognition.read_plate(detection.crop(img, detection.clamp_box(box, img.shape)))[0]
     assert ocr("car_rear_vf8.jpg") == "30K203.05"           # ca vốn đúng không được hỏng
-    if not (ROOT / "samples" / "xemau4.jpg").exists():  # ảnh không được phân phối công khai
-        return
-    assert ev.norm_alnum(ocr("xemau4.jpg")) == "34A34567"   # biển nghiêng + tem trái
+    assert ev.norm_alnum(ocr("xemau4.jpg")) == "34A34567"   # biển nghiêng + tem trái (đã chẩn đoán ở docs/OCR_P42.md)

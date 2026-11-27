@@ -1,0 +1,177 @@
+﻿prep,conf,image,ocr,ocr_conf,gt,em,edits,n,sec,valid
+up160,default,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.23780799999985902,True
+up160,default,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.21446900000046298,True
+up160,default,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.14732829999957175,True
+up160,default,car_street_front.jpg,30K.188.75,0.734,30K-188.75,True,0,8,0.32105830000000424,True
+up160,default,car_street_front_far.jpg,30K-188.75,0.492,30K-188.75,True,0,8,0.29424570000082895,True
+up160,default,street_motorbike_far.jpg,29-HEL66LU,0.333,29-AE 466.41,False,4,9,0.16004890000112937,False
+up160,default,xemau.jpg,60A-696.96,0.939,60A-696.96,True,0,8,0.39178549999996903,True
+up160,default,xemau2.jpg,7314953,0.998,73A 149.53,False,1,8,0.12500990000080492,False
+up160,default,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.20697219999965455,True
+up160,default,xemau4.jpg,8344.34567,0.392,34A-345.67,False,2,8,0.33097060000000056,False
+up160,default,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.32099879999987024,False
+up160,margin0.3,car_front_vf8.jpg,0K203.05,0.859,30K 203.05,False,1,8,0.1918597999992926,False
+up160,margin0.3,car_rear_vf8.jpg,30K203.05,0.925,30K 203.05,True,0,8,0.20361719999891648,True
+up160,margin0.3,car_rear_angle_vf8.jpg,30K6203.051,0.498,30K 203.05,False,2,8,0.12696190000133356,False
+up160,margin0.3,car_street_front.jpg,30K188.757,0.58,30K-188.75,False,1,8,0.29842180000014196,True
+up160,margin0.3,car_street_front_far.jpg,30K.188.75,0.782,30K-188.75,True,0,8,0.2699233000003005,True
+up160,margin0.3,street_motorbike_far.jpg,129-TEL6651,0.251,29-AE 466.41,False,4,9,0.15479400000003807,False
+up160,margin0.3,xemau.jpg,G6DA.696.95,0.145,60A-696.96,False,3,8,0.3980917999997473,False
+up160,margin0.3,xemau2.jpg,7404953,0.263,73A 149.53,False,3,8,0.13855569999941508,False
+up160,margin0.3,xemau3.jpg,374999.99,0.727,37A 999.99,False,1,8,0.19930770000064513,False
+up160,margin0.3,xemau4.jpg,71341.345.67,0.441,34A-345.67,False,3,8,0.33207279999987804,False
+up160,margin0.3,xemau5.jpg,B0F33333,0.681,30F-333.33,False,1,8,0.3168492000004335,False
+up160,beam5,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.19513299999925948,True
+up160,beam5,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.20340899999973772,True
+up160,beam5,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.13430480000170064,True
+up160,beam5,car_street_front.jpg,30K.188.75,0.734,30K-188.75,True,0,8,0.32831679999981134,True
+up160,beam5,car_street_front_far.jpg,30K-188.75,0.492,30K-188.75,True,0,8,0.2918202000000747,True
+up160,beam5,street_motorbike_far.jpg,29-HEL66LU,0.333,29-AE 466.41,False,4,9,0.16553300000123272,False
+up160,beam5,xemau.jpg,60A-696.96,0.939,60A-696.96,True,0,8,0.39196520000041346,True
+up160,beam5,xemau2.jpg,7314953,0.998,73A 149.53,False,1,8,0.11229909999929077,False
+up160,beam5,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.2036791999998968,True
+up160,beam5,xemau4.jpg,8344.34567,0.392,34A-345.67,False,2,8,0.326264600000286,False
+up160,beam5,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.3163550999997824,False
+up160,contrast,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.1891866999994818,True
+up160,contrast,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.20370269999875745,True
+up160,contrast,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.1313214000001608,True
+up160,contrast,car_street_front.jpg,30K.188.75,0.734,30K-188.75,True,0,8,0.30812739999964833,True
+up160,contrast,car_street_front_far.jpg,30K-188.75,0.492,30K-188.75,True,0,8,0.28781920000074024,True
+up160,contrast,street_motorbike_far.jpg,29-HEL66LU,0.333,29-AE 466.41,False,4,9,0.17410370000106923,False
+up160,contrast,xemau.jpg,60A-696.96,0.939,60A-696.96,True,0,8,0.38686130000132835,True
+up160,contrast,xemau2.jpg,7314953,0.998,73A 149.53,False,1,8,0.13037900000017544,False
+up160,contrast,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.2050928999997268,True
+up160,contrast,xemau4.jpg,8344.34567,0.392,34A-345.67,False,2,8,0.3342670000001817,False
+up160,contrast,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.31430039999941073,False
+up240,default,car_front_vf8.jpg,30K203.05,0.964,30K 203.05,True,0,8,0.41690120000021125,True
+up240,default,car_rear_vf8.jpg,30K203.05,0.963,30K 203.05,True,0,8,0.4149061999996775,True
+up240,default,car_rear_angle_vf8.jpg,30K203.05,0.761,30K 203.05,True,0,8,0.2631747000014002,True
+up240,default,car_street_front.jpg,30K-188.75,0.67,30K-188.75,True,0,8,0.6584980999996333,True
+up240,default,car_street_front_far.jpg,30K-188.75,0.666,30K-188.75,True,0,8,0.6019828999997117,True
+up240,default,street_motorbike_far.jpg,29-HEL661,0.809,29-AE 466.41,False,3,9,0.3196797000000515,False
+up240,default,xemau.jpg,60A-696.96,0.866,60A-696.96,True,0,8,0.9078458999993018,True
+up240,default,xemau2.jpg,73414953,0.726,73A 149.53,False,1,8,0.2657130999996298,False
+up240,default,xemau3.jpg,374999.99,0.635,37A 999.99,False,1,8,0.4499682000005123,False
+up240,default,xemau4.jpg,3344.345.67,0.372,34A-345.67,False,2,8,0.7265597000005073,False
+up240,default,xemau5.jpg,B0F.333.33,0.848,30F-333.33,False,1,8,0.6683730999993713,False
+up240,margin0.3,car_front_vf8.jpg,Z0K203.05,0.621,30K 203.05,False,1,8,0.4223093999989942,False
+up240,margin0.3,car_rear_vf8.jpg,30K203.05,0.585,30K 203.05,True,0,8,0.41018330000042624,True
+up240,margin0.3,car_rear_angle_vf8.jpg,ZK1203054,0.299,30K 203.05,False,4,8,0.2423305000011169,False
+up240,margin0.3,car_street_front.jpg,30K.188.75,0.667,30K-188.75,True,0,8,0.6295900999994046,True
+up240,margin0.3,car_street_front_far.jpg,30K.188.75,0.643,30K-188.75,True,0,8,0.6139633999991929,True
+up240,margin0.3,street_motorbike_far.jpg,129-TEEL6631,0.146,29-AE 466.41,False,5,9,0.31895369999983814,False
+up240,margin0.3,xemau.jpg,6A.696.95,0.49,60A-696.96,False,2,8,0.8538418999996793,False
+up240,margin0.3,xemau2.jpg,784114953,0.254,73A 149.53,False,3,8,0.23751909999919008,False
+up240,margin0.3,xemau3.jpg,374999.99,0.685,37A 999.99,False,1,8,0.38080170000102953,False
+up240,margin0.3,xemau4.jpg,7344.345.67,0.446,34A-345.67,False,2,8,0.7027244000000792,False
+up240,margin0.3,xemau5.jpg,BF333333,0.74,30F-333.33,False,3,8,0.664750500000082,False
+up240,beam5,car_front_vf8.jpg,30K203.05,0.964,30K 203.05,True,0,8,0.43126370000027237,True
+up240,beam5,car_rear_vf8.jpg,30K203.05,0.963,30K 203.05,True,0,8,0.43025180000040564,True
+up240,beam5,car_rear_angle_vf8.jpg,30K203.05,0.761,30K 203.05,True,0,8,0.2416663999993034,True
+up240,beam5,car_street_front.jpg,30K-188.75,0.67,30K-188.75,True,0,8,0.6454851999988023,True
+up240,beam5,car_street_front_far.jpg,30K-188.75,0.666,30K-188.75,True,0,8,0.600065499998891,True
+up240,beam5,street_motorbike_far.jpg,29-HEL661,0.809,29-AE 466.41,False,3,9,0.3113752999997814,False
+up240,beam5,xemau.jpg,60A-696.96,0.866,60A-696.96,True,0,8,0.8337463999996544,True
+up240,beam5,xemau2.jpg,73414953,0.726,73A 149.53,False,1,8,0.25584449999951175,False
+up240,beam5,xemau3.jpg,374999.99,0.635,37A 999.99,False,1,8,0.3946758999991289,False
+up240,beam5,xemau4.jpg,B344.345.67,0.372,34A-345.67,False,2,8,0.6980088000000251,False
+up240,beam5,xemau5.jpg,B0F.333.33,0.848,30F-333.33,False,1,8,0.6458596000011312,False
+up240,contrast,car_front_vf8.jpg,30K203.05,0.964,30K 203.05,True,0,8,0.41637939999964146,True
+up240,contrast,car_rear_vf8.jpg,30K203.05,0.963,30K 203.05,True,0,8,0.4252178999995522,True
+up240,contrast,car_rear_angle_vf8.jpg,30K203.05,0.761,30K 203.05,True,0,8,0.24292809999860765,True
+up240,contrast,car_street_front.jpg,30K-188.75,0.67,30K-188.75,True,0,8,0.639021999999386,True
+up240,contrast,car_street_front_far.jpg,30K-188.75,0.666,30K-188.75,True,0,8,0.5886676000009174,True
+up240,contrast,street_motorbike_far.jpg,29-HEL661,0.809,29-AE 466.41,False,3,9,0.31767500000023574,False
+up240,contrast,xemau.jpg,60A-696.96,0.866,60A-696.96,True,0,8,0.8134389000006195,True
+up240,contrast,xemau2.jpg,73414953,0.726,73A 149.53,False,1,8,0.23261970000021392,False
+up240,contrast,xemau3.jpg,374999.99,0.635,37A 999.99,False,1,8,0.39051779999863356,False
+up240,contrast,xemau4.jpg,3344.345.67,0.372,34A-345.67,False,2,8,0.6938995000000432,False
+up240,contrast,xemau5.jpg,B0F.333.33,0.848,30F-333.33,False,1,8,0.6499554000001808,False
+face+up160,default,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.210301499999332,True
+face+up160,default,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.20360299999993003,True
+face+up160,default,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.12898999999924854,True
+face+up160,default,car_street_front.jpg,30K.188.75,0.65,30K-188.75,True,0,8,0.3149529000002076,True
+face+up160,default,car_street_front_far.jpg,30K-188.75,0.706,30K-188.75,True,0,8,0.29377580000073067,True
+face+up160,default,street_motorbike_far.jpg,29-DE466.LN,0.517,29-AE 466.41,False,3,9,0.16909670000131882,False
+face+up160,default,xemau.jpg,60A-696.96,0.698,60A-696.96,True,0,8,0.3623905000004015,True
+face+up160,default,xemau2.jpg,73414953,0.722,73A 149.53,False,1,8,0.12256460000025982,False
+face+up160,default,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.2153701999995974,True
+face+up160,default,xemau4.jpg,B4A.34567,0.547,34A-345.67,False,1,8,0.34666250000009313,False
+face+up160,default,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.31341080000129296,False
+face+up160,margin0.3,car_front_vf8.jpg,0K203.05,0.859,30K 203.05,False,1,8,0.20514169999842125,False
+face+up160,margin0.3,car_rear_vf8.jpg,30K203.05,0.925,30K 203.05,True,0,8,0.20097270000042045,True
+face+up160,margin0.3,car_rear_angle_vf8.jpg,30K6203.051,0.498,30K 203.05,False,2,8,0.12511460000132502,False
+face+up160,margin0.3,car_street_front.jpg,30K188.757,0.608,30K-188.75,False,1,8,0.29170069999963744,True
+face+up160,margin0.3,car_street_front_far.jpg,30K.188.75,0.568,30K-188.75,True,0,8,0.2775415999985853,True
+face+up160,margin0.3,street_motorbike_far.jpg,466.1729-TEE,0.318,29-AE 466.41,False,10,9,0.17076970000016445,False
+face+up160,margin0.3,xemau.jpg,60A.696.96,0.381,60A-696.96,True,0,8,0.33787929999925836,True
+face+up160,margin0.3,xemau2.jpg,7314953,0.365,73A 149.53,False,1,8,0.13620819999960077,False
+face+up160,margin0.3,xemau3.jpg,374999.99,0.727,37A 999.99,False,1,8,0.2023920999999973,False
+face+up160,margin0.3,xemau4.jpg,341.34567,0.234,34A-345.67,False,1,8,0.3384040000000823,False
+face+up160,margin0.3,xemau5.jpg,B0F33333,0.681,30F-333.33,False,1,8,0.32405500000095344,False
+face+up160,beam5,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.2115250000006199,True
+face+up160,beam5,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.21348440000110713,True
+face+up160,beam5,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.13100550000126532,True
+face+up160,beam5,car_street_front.jpg,30K.188.75,0.65,30K-188.75,True,0,8,0.2995785999992222,True
+face+up160,beam5,car_street_front_far.jpg,30K-188.75,0.706,30K-188.75,True,0,8,0.2877932999999757,True
+face+up160,beam5,street_motorbike_far.jpg,29-DE466.LN,0.517,29-AE 466.41,False,3,9,0.1580056999991939,False
+face+up160,beam5,xemau.jpg,60A-696.96,0.698,60A-696.96,True,0,8,0.3354248000014195,True
+face+up160,beam5,xemau2.jpg,73414953,0.722,73A 149.53,False,1,8,0.13421649999872898,False
+face+up160,beam5,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.21254489999955695,True
+face+up160,beam5,xemau4.jpg,B4A.34567,0.547,34A-345.67,False,1,8,0.34746780000023136,False
+face+up160,beam5,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.3030947000006563,False
+face+up160,contrast,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.20331050000095274,True
+face+up160,contrast,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.20530539999890607,True
+face+up160,contrast,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.1334779000007984,True
+face+up160,contrast,car_street_front.jpg,30K.188.75,0.65,30K-188.75,True,0,8,0.29441140000017185,True
+face+up160,contrast,car_street_front_far.jpg,30K-188.75,0.706,30K-188.75,True,0,8,0.2857184000004054,True
+face+up160,contrast,street_motorbike_far.jpg,29-DE466.LN,0.517,29-AE 466.41,False,3,9,0.15746570000010252,False
+face+up160,contrast,xemau.jpg,60A-696.96,0.698,60A-696.96,True,0,8,0.34447980000004463,True
+face+up160,contrast,xemau2.jpg,73414953,0.722,73A 149.53,False,1,8,0.13434810000035213,False
+face+up160,contrast,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.21177320000060718,True
+face+up160,contrast,xemau4.jpg,B4A.34567,0.547,34A-345.67,False,1,8,0.34075789999951667,False
+face+up160,contrast,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.3076712000001862,False
+face+deskew+up160,default,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.20242940000025555,True
+face+deskew+up160,default,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.21406199999910314,True
+face+deskew+up160,default,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.12795250000090164,True
+face+deskew+up160,default,car_street_front.jpg,30K-188.75,0.794,30K-188.75,True,0,8,0.30533379999906174,True
+face+deskew+up160,default,car_street_front_far.jpg,30K-188.75,0.987,30K-188.75,True,0,8,0.28746329999921727,True
+face+deskew+up160,default,street_motorbike_far.jpg,29-DE466.LN,0.517,29-AE 466.41,False,3,9,0.1624733999997261,False
+face+deskew+up160,default,xemau.jpg,60A-696.96,0.698,60A-696.96,True,0,8,0.34772999999950116,True
+face+deskew+up160,default,xemau2.jpg,73414953,0.722,73A 149.53,False,1,8,0.131023500000083,False
+face+deskew+up160,default,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.20735099999910744,True
+face+deskew+up160,default,xemau4.jpg,34A.345.67,0.458,34A-345.67,True,0,8,0.33962659999997413,True
+face+deskew+up160,default,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.3265009000006103,False
+face+deskew+up160,margin0.3,car_front_vf8.jpg,0K203.05,0.859,30K 203.05,False,1,8,0.19897409999975935,False
+face+deskew+up160,margin0.3,car_rear_vf8.jpg,30K203.05,0.925,30K 203.05,True,0,8,0.21135119999962626,True
+face+deskew+up160,margin0.3,car_rear_angle_vf8.jpg,30K6203.051,0.498,30K 203.05,False,2,8,0.13169489999927464,False
+face+deskew+up160,margin0.3,car_street_front.jpg,30K-188.75,0.99,30K-188.75,True,0,8,0.29942529999971157,True
+face+deskew+up160,margin0.3,car_street_front_far.jpg,30K.188.750,0.358,30K-188.75,False,1,8,0.2810756999988371,True
+face+deskew+up160,margin0.3,street_motorbike_far.jpg,466.1729-TEE,0.318,29-AE 466.41,False,10,9,0.15979850000076112,False
+face+deskew+up160,margin0.3,xemau.jpg,60A.696.96,0.381,60A-696.96,True,0,8,0.34552439999970375,True
+face+deskew+up160,margin0.3,xemau2.jpg,7314953,0.365,73A 149.53,False,1,8,0.1316013000014209,False
+face+deskew+up160,margin0.3,xemau3.jpg,374999.99,0.727,37A 999.99,False,1,8,0.20202949999838893,False
+face+deskew+up160,margin0.3,xemau4.jpg,34A.345.67,0.253,34A-345.67,True,0,8,0.34913290000076813,True
+face+deskew+up160,margin0.3,xemau5.jpg,B0F33333,0.681,30F-333.33,False,1,8,0.3142365999992762,False
+face+deskew+up160,beam5,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.20741819999966538,True
+face+deskew+up160,beam5,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.20713720000094327,True
+face+deskew+up160,beam5,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.12809830000151123,True
+face+deskew+up160,beam5,car_street_front.jpg,30K-188.75,0.794,30K-188.75,True,0,8,0.2995546000001923,True
+face+deskew+up160,beam5,car_street_front_far.jpg,30K-188.75,0.987,30K-188.75,True,0,8,0.28651170000011916,True
+face+deskew+up160,beam5,street_motorbike_far.jpg,29-DE466.LN,0.517,29-AE 466.41,False,3,9,0.1635824999993929,False
+face+deskew+up160,beam5,xemau.jpg,60A-696.96,0.698,60A-696.96,True,0,8,0.3435577000000194,True
+face+deskew+up160,beam5,xemau2.jpg,73414953,0.722,73A 149.53,False,1,8,0.13123190000078466,False
+face+deskew+up160,beam5,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.21206189999975322,True
+face+deskew+up160,beam5,xemau4.jpg,34A.345.67,0.458,34A-345.67,True,0,8,0.3427544999995007,True
+face+deskew+up160,beam5,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.317839899998944,False
+face+deskew+up160,contrast,car_front_vf8.jpg,30K203.05,0.803,30K 203.05,True,0,8,0.20148970000082045,True
+face+deskew+up160,contrast,car_rear_vf8.jpg,30K203.05,0.843,30K 203.05,True,0,8,0.21434659999977157,True
+face+deskew+up160,contrast,car_rear_angle_vf8.jpg,30K203.05,0.902,30K 203.05,True,0,8,0.13319570000021486,True
+face+deskew+up160,contrast,car_street_front.jpg,30K-188.75,0.794,30K-188.75,True,0,8,0.30619539999861445,True
+face+deskew+up160,contrast,car_street_front_far.jpg,30K-188.75,0.987,30K-188.75,True,0,8,0.2938289999983681,True
+face+deskew+up160,contrast,street_motorbike_far.jpg,29-DE466.LN,0.517,29-AE 466.41,False,3,9,0.16424770000048738,False
+face+deskew+up160,contrast,xemau.jpg,60A-696.96,0.698,60A-696.96,True,0,8,0.35587329999907524,True
+face+deskew+up160,contrast,xemau2.jpg,73414953,0.722,73A 149.53,False,1,8,0.13142680000055407,False
+face+deskew+up160,contrast,xemau3.jpg,37A999.99,0.824,37A 999.99,True,0,8,0.20736140000008163,True
+face+deskew+up160,contrast,xemau4.jpg,34A.345.67,0.458,34A-345.67,True,0,8,0.3335722000010719,True
+face+deskew+up160,contrast,xemau5.jpg,BF33333,0.719,30F-333.33,False,2,8,0.31276319999960833,False

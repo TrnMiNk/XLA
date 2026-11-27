@@ -5,6 +5,11 @@ car_rear_angle_vf8.jpg,whole_vehicle,yes,30K 203.05,ok,Wikimedia Commons CC BY-S
 car_street_front.jpg,whole_vehicle,yes,30K-188.75,ok,Wikimedia Commons CC BY-SA 4.0,read_from_image_by_assistant,biển 1 dòng
 car_street_front_far.jpg,whole_vehicle,yes,30K-188.75,ok,Wikimedia Commons CC BY-SA 4.0,read_from_image_by_assistant,biển 1 dòng; xe ở xa (biển nhỏ)
 street_motorbike_far.jpg,whole_vehicle_far_motorbike,yes,29-AE 466.41,ok,Wikimedia Commons CC BY-SA 4.0,needs_user_confirmation,biển xe máy rất nhỏ và mờ; nhãn không chắc chắn hoàn toàn
+xemau.jpg,whole_vehicle,yes,60A-696.96,ok,chưa ghi nguồn,needs_user_confirmation,nhãn tạm; biển 1 dòng
+xemau2.jpg,whole_vehicle,yes,73A 149.53,ok,chưa ghi nguồn,needs_user_confirmation,nhãn tạm; biển 2 dòng
+xemau3.jpg,whole_vehicle,yes,37A 999.99,ok,chưa ghi nguồn,needs_user_confirmation,nhãn tạm; biển 2 dòng
+xemau4.jpg,whole_vehicle,yes,34A-345.67,ok,chưa ghi nguồn,needs_user_confirmation,nhãn tạm; biển 1 dòng
+xemau5.jpg,whole_vehicle,yes,30F-333.33,ok,chưa ghi nguồn,needs_user_confirmation,nhãn tạm; biển 1 dòng
 hcm.jpg,plate_only,yes,51F-178.12,n/a,Wikimedia Commons CC BY-SA 4.0,read_from_image_by_assistant,ảnh chỉ chứa biển (crop)
 motorbike_tilted.jpg,tilted_motorbike,yes,,n/a,Wikimedia Commons CC BY-SA 3.0,unreadable,xe máy biển nghiêng nhiều; không đọc chắc được nên không dùng cho OCR
 car_showroom_vf8.jpg,display_plate,no,,n/a,Wikimedia Commons CC BY-SA 4.0,read_from_image_by_assistant,biển trưng bày ghi "VF8" không phải biển số hợp lệ

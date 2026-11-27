@@ -1,0 +1,45 @@
+﻿image,label_status,variant,gt,ocr,ocr_conf,sec_ocr,sec_preprocess,em_orig,cer_orig,em_alnum,cer_alnum,edits_alnum,len_gt_alnum
+car_front_vf8.jpg,read_from_image_by_assistant,raw,30K 203.05,30K203.05,0.853,0.12,0.0,True,0.0,True,0.0,0,8
+car_front_vf8.jpg,read_from_image_by_assistant,gray,30K 203.05,30K203.05,0.972,0.138,0.044,True,0.0,True,0.0,0,8
+car_front_vf8.jpg,read_from_image_by_assistant,enhanced,30K 203.05,30K203.05,0.966,0.14,0.044,True,0.0,True,0.0,0,8
+car_front_vf8.jpg,read_from_image_by_assistant,binary,30K 203.05,3K203.05,1.0,0.136,0.044,False,0.111,False,0.125,1,8
+car_rear_vf8.jpg,read_from_image_by_assistant,raw,30K 203.05,30K203.05,0.983,0.116,0.0,True,0.0,True,0.0,0,8
+car_rear_vf8.jpg,read_from_image_by_assistant,gray,30K 203.05,3K203.05,0.994,0.142,0.039,False,0.111,False,0.125,1,8
+car_rear_vf8.jpg,read_from_image_by_assistant,enhanced,30K 203.05,30K203.05,0.949,0.141,0.039,True,0.0,True,0.0,0,8
+car_rear_vf8.jpg,read_from_image_by_assistant,binary,30K 203.05,30K203.05,0.901,0.145,0.039,True,0.0,True,0.0,0,8
+car_rear_angle_vf8.jpg,read_from_image_by_assistant,raw,30K 203.05,ZK203105,0.642,0.093,0.0,False,0.333,False,0.375,3,8
+car_rear_angle_vf8.jpg,read_from_image_by_assistant,gray,30K 203.05,Z0K203C05,0.716,0.098,0.025,False,0.222,False,0.25,2,8
+car_rear_angle_vf8.jpg,read_from_image_by_assistant,enhanced,30K 203.05,30K203C05,0.699,0.094,0.025,False,0.111,False,0.125,1,8
+car_rear_angle_vf8.jpg,read_from_image_by_assistant,binary,30K 203.05,DK20105,0.666,0.098,0.025,False,0.444,False,0.375,3,8
+car_street_front.jpg,read_from_image_by_assistant,raw,30K-188.75,30K188.75,0.905,0.068,0.0,False,0.1,True,0.0,0,8
+car_street_front.jpg,read_from_image_by_assistant,gray,30K-188.75,30K.188.75,0.649,0.207,0.065,False,0.1,True,0.0,0,8
+car_street_front.jpg,read_from_image_by_assistant,enhanced,30K-188.75,30K-188.75,0.663,0.204,0.065,True,0.0,True,0.0,0,8
+car_street_front.jpg,read_from_image_by_assistant,binary,30K-188.75,30K.188.75,0.713,0.198,0.065,False,0.1,True,0.0,0,8
+car_street_front_far.jpg,read_from_image_by_assistant,raw,30K-188.75,30K.188.75,0.6,0.046,0.0,False,0.1,True,0.0,0,8
+car_street_front_far.jpg,read_from_image_by_assistant,gray,30K-188.75,30K.1188.75,0.503,0.217,0.061,False,0.2,False,0.125,1,8
+car_street_front_far.jpg,read_from_image_by_assistant,enhanced,30K-188.75,30K-188.75,0.958,0.196,0.061,True,0.0,True,0.0,0,8
+car_street_front_far.jpg,read_from_image_by_assistant,binary,30K-188.75,30K.188.75,0.814,0.204,0.061,False,0.1,True,0.0,0,8
+street_motorbike_far.jpg,needs_user_confirmation,raw,29-AE 466.41,HEL66-,0.361,0.056,0.0,False,0.727,False,0.667,6,9
+street_motorbike_far.jpg,needs_user_confirmation,gray,29-AE 466.41,29-HEL66L1,0.353,0.127,0.029,False,0.364,False,0.333,3,9
+street_motorbike_far.jpg,needs_user_confirmation,enhanced,29-AE 466.41,L66E129-HE,0.508,0.115,0.029,False,0.909,False,0.889,8,9
+street_motorbike_far.jpg,needs_user_confirmation,binary,29-AE 466.41,29-4EL66.L1,0.399,0.121,0.029,False,0.273,False,0.333,3,9
+xemau.jpg,needs_user_confirmation,raw,60A-696.96,G0A-696.96,0.722,0.104,0.0,False,0.1,False,0.125,1,8
+xemau.jpg,needs_user_confirmation,gray,60A-696.96,60A-696.96,0.879,0.255,0.085,True,0.0,True,0.0,0,8
+xemau.jpg,needs_user_confirmation,enhanced,60A-696.96,60A.696.95,0.595,0.255,0.085,False,0.2,False,0.125,1,8
+xemau.jpg,needs_user_confirmation,binary,60A-696.96,460A.696.96,0.455,0.25,0.085,False,0.2,False,0.125,1,8
+xemau2.jpg,needs_user_confirmation,raw,73A 149.53,731114953,0.611,0.068,0.0,False,0.333,False,0.25,2,8
+xemau2.jpg,needs_user_confirmation,gray,73A 149.53,73114953,0.82,0.088,0.026,False,0.222,False,0.125,1,8
+xemau2.jpg,needs_user_confirmation,enhanced,73A 149.53,73114953,0.874,0.082,0.026,False,0.222,False,0.125,1,8
+xemau2.jpg,needs_user_confirmation,binary,73A 149.53,73114953,0.665,0.084,0.026,False,0.222,False,0.125,1,8
+xemau3.jpg,needs_user_confirmation,raw,37A 999.99,374999.99,0.833,0.075,0.0,False,0.111,False,0.125,1,8
+xemau3.jpg,needs_user_confirmation,gray,37A 999.99,37A999.99,0.708,0.13,0.04,True,0.0,True,0.0,0,8
+xemau3.jpg,needs_user_confirmation,enhanced,37A 999.99,37A999.99,0.749,0.129,0.04,True,0.0,True,0.0,0,8
+xemau3.jpg,needs_user_confirmation,binary,37A 999.99,37A999.99,0.823,0.133,0.04,True,0.0,True,0.0,0,8
+xemau4.jpg,needs_user_confirmation,raw,34A-345.67,1341.34567,0.443,0.058,0.0,False,0.4,False,0.25,2,8
+xemau4.jpg,needs_user_confirmation,gray,34A-345.67,1344.34567,0.731,0.22,0.066,False,0.4,False,0.25,2,8
+xemau4.jpg,needs_user_confirmation,enhanced,34A-345.67,134434567,0.555,0.216,0.066,False,0.4,False,0.25,2,8
+xemau4.jpg,needs_user_confirmation,binary,34A-345.67,7334134567,0.865,0.216,0.066,False,0.5,False,0.375,3,8
+xemau5.jpg,needs_user_confirmation,raw,30F-333.33,B0F33333,0.956,0.077,0.0,False,0.3,False,0.125,1,8
+xemau5.jpg,needs_user_confirmation,gray,30F-333.33,B0F33333,0.569,0.21,0.055,False,0.3,False,0.125,1,8
+xemau5.jpg,needs_user_confirmation,enhanced,30F-333.33,B0F.33333,0.38,0.202,0.055,False,0.3,False,0.125,1,8
+xemau5.jpg,needs_user_confirmation,binary,30F-333.33,B0F.33333,0.717,0.203,0.055,False,0.3,False,0.125,1,8

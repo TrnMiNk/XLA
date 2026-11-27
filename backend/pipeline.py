@@ -9,9 +9,6 @@ def run(img_bgr, roi=None, method="yolo"):
     if img_bgr is None or img_bgr.size == 0:
         out["error"] = "Ảnh rỗng hoặc không đọc được"
         return out
-    if roi is None and method == "yolo" and not detection.yolo_available():
-        out["mode"], out["error"] = "yolo", "Thiếu checkpoint YOLO (models/plate_yolov8_best.pt); xem docs/MODEL.md"
-        return out
     if roi is not None:
         box, out["mode"] = detection.clamp_box(roi, img_bgr.shape), "manual"
     else:

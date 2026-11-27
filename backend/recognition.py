@@ -8,7 +8,7 @@ from . import preprocessing
 LETTERS = "ABCDEFGHKLMNPRSTUVXYZ"  # chữ cái dùng trong biển số VN (không có I, J, O, Q, W)
 ALLOW = "0123456789" + LETTERS + "-."
 MIN_H = 160  # crop thấp hơn mức này được phóng (nội suy cubic) trước khi OCR; 0 = tắt (hành vi P2). Xem docs/OCR_P41.md
-FACE_DESKEW = True  # tách mặt biển + chỉnh nghiêng trước OCR; False = hành vi P4.1. Xem docs/ARCHITECTURE.md
+FACE_DESKEW = True  # tách mặt biển + chỉnh nghiêng trước OCR; False = hành vi P4.1. Xem docs/OCR_P42.md
 _reader = None
 _CIVIL = re.compile(rf"^(\d{{2}})([{LETTERS}][{LETTERS}0-9]??)(\d{{4,5}})$")
 

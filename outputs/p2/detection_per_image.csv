@@ -1,0 +1,16 @@
+﻿image,category,has_valid_plate,found,box_xywh,det_conf,outcome,sec_detect
+car_front_vf8.jpg,whole_vehicle,yes,True,"(446, 404, 206, 107)",0.8513017892837524,TP,0.035
+car_rear_vf8.jpg,whole_vehicle,yes,True,"(462, 496, 185, 95)",0.864168643951416,TP,0.029
+car_rear_angle_vf8.jpg,whole_vehicle,yes,True,"(164, 408, 105, 103)",0.8287981748580933,TP,0.035
+car_street_front.jpg,whole_vehicle,yes,True,"(471, 434, 121, 35)",0.7763193249702454,TP,0.036
+car_street_front_far.jpg,whole_vehicle,yes,True,"(581, 382, 82, 27)",0.7024967670440674,TP,0.033
+street_motorbike_far.jpg,whole_vehicle_far_motorbike,yes,True,"(1078, 290, 45, 34)",0.7338790893554688,TP,0.035
+xemau.jpg,whole_vehicle,yes,True,"(199, 310, 235, 52)",0.8029226064682007,TP,0.057
+xemau2.jpg,whole_vehicle,yes,True,"(151, 190, 64, 70)",0.8073030114173889,TP,0.058
+xemau3.jpg,whole_vehicle,yes,True,"(245, 279, 93, 51)",0.8837752938270569,TP,0.058
+xemau4.jpg,whole_vehicle,yes,True,"(268, 306, 123, 33)",0.8129488825798035,TP,0.039
+xemau5.jpg,whole_vehicle,yes,True,"(300, 285, 134, 39)",0.8227862119674683,TP,0.036
+hcm.jpg,plate_only,yes,False,,,FN,0.035
+motorbike_tilted.jpg,tilted_motorbike,yes,False,,,FN,0.04
+car_showroom_vf8.jpg,display_plate,no,True,"(598, 677, 115, 45)",0.7238368988037109,FP,0.041
+vf6.jpg,no_plate,no,False,,,TN,0.04

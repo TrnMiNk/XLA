@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\caption{Số crop khớp toàn chuỗi (trên 11) và số ảnh đúng đầu cuối (trên 12, bỏ sót tính là sai); mỗi ô là P2 / P4.1 / P4.2.}
+\label{tab:p42_count}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Phiên bản} & \textbf{EM giữ dấu} & \textbf{EM chữ/số} & \textbf{Đầu cuối chữ/số} \\ \hline
+Crop gốc & 2 / 6 / 7 & 4 / 7 / 8 & 4 / 7 / 8 \\ \hline
+Grayscale & 3 / 6 / 7 & 4 / 7 / 8 & 4 / 7 / 8 \\ \hline
+CLAHE & 5 / 7 / 7 & 5 / 7 / 7 & 5 / 7 / 7 \\ \hline
+Otsu & 2 / 4 / 5 & 4 / 5 / 5 & 4 / 5 / 5 \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{CER macro, CER micro (chữ/số) và thời gian OCR mỗi ảnh (giây, một lần chạy CPU); mỗi ô là P2 / P4.1 / P4.2.}
+\label{tab:p42_cer}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Phiên bản} & \textbf{CER macro} & \textbf{CER micro} & \textbf{Thời gian OCR (s)} \\ \hline
+Crop gốc & 0,174 / 0,097 / 0,064 & 0,180 / 0,101 / 0,067 & 0,080 / 0,250 / 0,243 \\ \hline
+Grayscale & 0,121 / 0,086 / 0,063 & 0,124 / 0,090 / 0,067 & 0,167 / 0,242 / 0,241 \\ \hline
+CLAHE & 0,149 / 0,097 / 0,097 & 0,157 / 0,101 / 0,101 & 0,161 / 0,238 / 0,234 \\ \hline
+Otsu & 0,144 / 0,100 / 0,100 & 0,146 / 0,101 / 0,101 & 0,163 / 0,238 / 0,237 \\ \hline
+\end{tabular}
+\end{table}

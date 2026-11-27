@@ -1,0 +1,34 @@
+\documentclass[../BTL.tex]{subfiles}
+\begin{document}
+
+\section{Đặt vấn đề}
+\label{section:1.1}
+Biển số là định danh pháp lý của phương tiện cơ giới đường bộ và xuất hiện trong nhiều tình huống quản lý giao thông, như kiểm soát phương tiện ra vào khu vực, giám sát vi phạm hay thống kê lưu lượng. Việc đọc biển số bằng mắt thường đòi hỏi nhân lực, dễ nhầm lẫn khi số lượng phương tiện lớn và không thể mở rộng sang các hệ thống xử lý tự động. Vì vậy, bài toán nhận diện biển số xe tự động từ hình ảnh, thường gọi là ALPR (Automatic License Plate Recognition), được quan tâm trong lĩnh vực xử lý ảnh và thị giác máy tính.
+
+Tại Việt Nam, bài toán có những đặc thù làm tăng độ khó. Biển số có hai bố cục, một dòng và hai dòng, với kích thước và tỉ lệ khác nhau giữa ô tô và xe máy. Ký tự gồm chữ cái và chữ số kèm các dấu phân cách như dấu gạch ngang và dấu chấm, trong đó nhiều cặp ký tự dễ bị nhầm với nhau như \texttt{3} và \texttt{B} hay \texttt{6} và \texttt{G}. Ảnh thực tế còn chịu ảnh hưởng của khoảng cách chụp, góc nghiêng, ánh sáng và độ mờ, khiến vùng biển số có thể rất nhỏ trong khung hình. Do đó, một hệ thống nhận diện cần xử lý hai việc liên tiếp: xác định đúng vị trí biển số trong ảnh, rồi đọc đúng chuỗi ký tự trong vùng đó.
+
+Giải quyết tốt bài toán này mang lại lợi ích cho nhiều đối tượng. Với đơn vị quản lý bãi đỗ hoặc khu vực ra vào, việc đọc biển số tự động giảm thao tác nhập tay và hạn chế sai sót khi nhập. Với cơ quan giám sát giao thông, kết quả nhận diện là đầu vào để đối chiếu phương tiện và hỗ trợ truy vết. Với người học xử lý ảnh, bài toán là một ví dụ trọn vẹn về chuỗi các phép xử lý nối tiếp, trong đó chất lượng của bước trước quyết định chất lượng của bước sau. Cũng vì tính nối tiếp này, một sai sót ở khâu phát hiện làm khâu nhận dạng không có dữ liệu đúng để đọc, còn sai sót ở khâu nhận dạng làm kết quả cuối sai dù vùng biển đã được tìm đúng, và vì vậy cần đo hai khâu riêng thay vì chỉ báo một con số độ chính xác chung.
+
+\section{Mục tiêu và phạm vi đề tài}
+\label{section:1.2}
+Các nghiên cứu về nhận diện biển số có thể chia thành hai hướng chính. Hướng thứ nhất dựa trên xử lý ảnh cổ điển, trong đó vùng biển số được tìm bằng các đặc trưng cạnh, đường viền và tỉ lệ hình học của hình chữ nhật \cite{canny1986edge, suzuki1985border}. Hướng này đơn giản, không cần dữ liệu huấn luyện nhưng nhạy với nền phức tạp và điều kiện chiếu sáng. Hướng thứ hai dùng mạng nơ-ron học sâu để phát hiện đối tượng, tiêu biểu là họ mô hình YOLO \cite{redmon2016yolo}, và mạng nhận dạng ký tự để đọc chuỗi trong vùng đã tìm được \cite{shi2017crnn}. Hướng này thường ổn định hơn trên ảnh có nền phức tạp, nhưng phụ thuộc vào dữ liệu và trọng số huấn luyện sẵn.
+
+Từ bối cảnh đó, bài tập lớn đặt mục tiêu xây dựng một hệ thống nhận diện biển số xe Việt Nam từ ảnh tĩnh, có giao diện sử dụng được và có kết quả thực nghiệm đo bằng dữ liệu có nhãn. Hệ thống gồm các chức năng chính sau: (i) nhận ảnh JPG hoặc PNG từ người dùng, (ii) tự động phát hiện vùng biển số, (iii) cắt vùng biển và tiền xử lý bằng OpenCV, (iv) nhận dạng chuỗi ký tự bằng EasyOCR, và (v) hiển thị ảnh gốc kèm khung phát hiện, ảnh cắt, các bước tiền xử lý và chuỗi nhận dạng. Hệ thống phải báo rõ khi không phát hiện được biển số thay vì trả về kết quả giả.
+
+Ngoài các chức năng trên, đề tài đặt ra hai yêu cầu về cách làm. Yêu cầu thứ nhất là mọi con số về chất lượng phải xuất phát từ ảnh có nhãn và được ghi kèm quy mô, nguồn và giới hạn của tập ảnh, không được ước lượng hay làm tròn lên để có kết quả đẹp hơn. Yêu cầu thứ hai là mỗi bước có thể quan sát độc lập: ảnh cắt, ảnh sau từng phép tiền xử lý và chuỗi nhận dạng đều được hiển thị, để người dùng thấy bước nào gây sai sót. Hai yêu cầu này giúp kết quả của bài tập lớn có thể kiểm tra và tái lập, kể cả khi tập dữ liệu còn nhỏ.
+
+Phạm vi đề tài giới hạn ở ảnh tĩnh và một biển số cho mỗi ảnh. Bài tập lớn không huấn luyện lại mô hình phát hiện, không xử lý video thời gian thực, không xây dựng dịch vụ mạng hay cơ sở dữ liệu quản lý phương tiện. Mục tiêu đánh giá không phải là chứng minh độ chính xác tổng quát của hệ thống mà là đo chất lượng trên một tập ảnh nhỏ, có nhãn, và phân tích rõ giới hạn của số liệu đó.
+
+\section{Định hướng giải pháp}
+\label{section:1.3}
+Giải pháp được xây dựng theo hướng kết hợp mô hình học sâu đã huấn luyện sẵn với xử lý ảnh cổ điển. Vùng biển số được phát hiện bằng một mô hình YOLOv8 chuyên cho biển số, được tải về từ nguồn công bố công khai và dùng nguyên trạng, không huấn luyện lại. Vùng được cắt sau đó đi qua các phép tiền xử lý của OpenCV gồm chuyển ảnh xám, cân bằng histogram thích nghi CLAHE và phân ngưỡng Otsu, rồi được đưa vào EasyOCR để nhận dạng chuỗi ký tự. Lựa chọn này cho phép phát triển nhanh nhờ tái sử dụng các thành phần có sẵn, đồng thời giữ cho từng bước có thể quan sát và đo riêng.
+
+Hai phương án dự phòng được giữ lại và gắn nhãn rõ trên giao diện: phát hiện bằng đường viền (contour) và chọn vùng quan tâm thủ công. Giao diện được xây dựng bằng Streamlit và gọi trực tiếp các mô-đun Python, không có dịch vụ trung gian. Lý do chọn hướng kết hợp này là mô hình phát hiện huấn luyện sẵn cho phép bắt đầu ngay mà không cần thu thập và gán nhãn một tập ảnh lớn, còn các bước xử lý ảnh cổ điển vừa nhẹ, vừa có tham số dễ giải thích nên phù hợp với mục tiêu học tập của học phần.
+
+Đóng góp chính của bài tập lớn gồm ba phần. Thứ nhất là một hệ thống chạy được trên máy cá nhân với luồng xử lý có thể kiểm tra từng bước. Thứ hai là một quy trình đánh giá lặp lại được, tách riêng chất lượng phát hiện, chất lượng nhận dạng và kết quả đầu cuối. Thứ ba là bản so sánh bốn phiên bản ảnh đầu vào cho OCR (ảnh cắt gốc, ảnh xám, ảnh sau CLAHE và ảnh sau Otsu) trên cùng tập ảnh. Kết quả cho thấy phát hiện biển số trên ảnh xe rõ nét hoạt động tốt trong tập thử nghiệm, trong khi bước nhận dạng ký tự là khâu yếu hơn. Ở mốc đo ban đầu chưa có phép tiền xử lý nào cải thiện rõ rệt so với ảnh gốc, nhưng việc phóng ảnh cắt nhỏ, tách mặt biển và hiệu chỉnh độ nghiêng trước khi nhận dạng giúp giảm lỗi trong mẫu thử; chi tiết được trình bày trong Chương~\ref{chapter:Experiment}.
+
+\section{Bố cục bài tập lớn}
+\label{section:1.4}
+Phần còn lại của báo cáo được tổ chức như sau. Chương~\ref{chapter:Related_works} trình bày cơ sở lý thuyết, bao gồm biểu diễn ảnh số, các phép lọc nhiễu, CLAHE, phân ngưỡng Otsu, phát hiện đường viền, nguyên lý phát hiện đối tượng của YOLOv8, cách EasyOCR nhận dạng ký tự và các độ đo dùng để đánh giá. Chương~\ref{chapter:Experiment} mô tả kiến trúc và cách cài đặt hệ thống, giới thiệu tập dữ liệu và cấu hình thử nghiệm, sau đó phân tích kết quả phát hiện, nhận dạng và đầu cuối. Chương~\ref{chapter:conclusion} tổng kết những gì đã đạt được, nêu hạn chế của mô hình phát hiện, của OCR và của tập dữ liệu, đồng thời đề xuất hướng phát triển. Phụ lục cung cấp bảng kết quả chi tiết theo từng ảnh và hướng dẫn tái lập thực nghiệm.
+
+\end{document}

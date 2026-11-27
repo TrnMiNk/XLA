@@ -1,0 +1,48 @@
+\begin{table}[htbp]
+\centering
+\caption{Danh sách ảnh thử nghiệm, nhãn và nguồn.}
+\label{tab:pl_images}
+\footnotesize
+\begin{tabular}{|p{3.0cm}|p{2.0cm}|p{1.9cm}|p{1.7cm}|p{4.2cm}|}
+\hline
+\textbf{Ảnh} & \textbf{Loại} & \textbf{Nhãn chuỗi} & \textbf{Trạng thái nhãn} & \textbf{Nguồn} \\ \hline
+\texttt{car\_\allowbreak front\_\allowbreak vf8.jpg} & xe nguyên chiếc & 30K 203.05 & đọc từ ảnh & Commons: Newone - deep ocean VinFast VF 8 005.jpg (CC BY-SA 4.0) \\ \hline
+\texttt{car\_\allowbreak rear\_\allowbreak vf8.jpg} & xe nguyên chiếc & 30K 203.05 & đọc từ ảnh & Commons: Newone - deep ocean VinFast VF 8 001.jpg (CC BY-SA 4.0) \\ \hline
+\texttt{car\_\allowbreak rear\_\allowbreak angle\_\allowbreak vf8.jpg} & xe nguyên chiếc & 30K 203.05 & đọc từ ảnh & Commons: Newone - deep ocean VinFast VF 8 007.jpg (CC BY-SA 4.0) \\ \hline
+\texttt{car\_\allowbreak street\_\allowbreak front.jpg} & xe nguyên chiếc & 30K-188.75 & đọc từ ảnh & Commons: Newone - deep ocean electric SUV VinFast VF 8 002.jpg (CC BY-SA 4.0) \\ \hline
+\texttt{car\_\allowbreak street\_\allowbreak front\_\allowbreak far.jpg} & xe nguyên chiếc & 30K-188.75 & đọc từ ảnh & Commons: Newone - deep ocean electric SUV VinFast VF 8 001.jpg (CC BY-SA 4.0) \\ \hline
+\texttt{street\_\allowbreak motorbike\_\allowbreak far.jpg} & xe máy ở xa & 29-AE 466.41 & chưa xác nhận & Commons: Newone - VinFast VF 8 all new concept 09.jpg (CC BY-SA 4.0) \\ \hline
+\texttt{xemau.jpg} & xe nguyên chiếc & 60A-696.96 & chưa xác nhận & chưa ghi nguồn và giấy phép \\ \hline
+\texttt{xemau2.jpg} & xe nguyên chiếc & 73A 149.53 & chưa xác nhận & chưa ghi nguồn và giấy phép \\ \hline
+\texttt{xemau3.jpg} & xe nguyên chiếc & 37A 999.99 & chưa xác nhận & chưa ghi nguồn và giấy phép \\ \hline
+\texttt{xemau4.jpg} & xe nguyên chiếc & 34A-345.67 & chưa xác nhận & chưa ghi nguồn và giấy phép \\ \hline
+\texttt{xemau5.jpg} & xe nguyên chiếc & 30F-333.33 & chưa xác nhận & chưa ghi nguồn và giấy phép \\ \hline
+\texttt{hcm.jpg} & chỉ có biển & 51F-178.12 & đọc từ ảnh & Commons: Vietnamese plate for Ho Chi Minh City.jpg (CC BY-SA 4.0) \\ \hline
+\texttt{motorbike\_\allowbreak tilted.jpg} & xe máy nghiêng & -- & không đọc được & Commons: Xe đổ chế lâm tặc ... Easô- 2013-11-04 10-52.jpg (CC BY-SA 3.0) \\ \hline
+\texttt{car\_\allowbreak showroom\_\allowbreak vf8.jpg} & biển trưng bày & -- & đọc từ ảnh & Commons: In front of the hood of VinFast VF8.jpg (CC BY-SA 4.0) \\ \hline
+\texttt{vf6.jpg} & không có biển & -- & đọc từ ảnh & Commons: NewOne - red electric Suv VinFast VF 6.jpg (CC BY-SA 4.0) \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Chuỗi OCR theo từng ảnh và phiên bản (nguyên văn đầu ra của hệ thống).}
+\label{tab:pl_ocr}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+\textbf{Ảnh} & \textbf{Nhãn} & \textbf{Crop gốc} & \textbf{Grayscale} & \textbf{CLAHE} & \textbf{Otsu} \\ \hline
+\texttt{car\_\allowbreak front\_\allowbreak vf8} & 30K 203.05 & 30K203.05 & 30K203.05 & 30K203.05 & 3K203.05 \\ \hline
+\texttt{car\_\allowbreak rear\_\allowbreak vf8} & 30K 203.05 & 30K203.05 & 3K203.05 & 30K203.05 & 30K203.05 \\ \hline
+\texttt{car\_\allowbreak rear\_\allowbreak angle\_\allowbreak vf8} & 30K 203.05 & ZK203105 & Z0K203C05 & 30K203C05 & DK20105 \\ \hline
+\texttt{car\_\allowbreak street\_\allowbreak front} & 30K-188.75 & 30K188.75 & 30K.188.75 & 30K-188.75 & 30K.188.75 \\ \hline
+\texttt{car\_\allowbreak street\_\allowbreak front\_\allowbreak far} & 30K-188.75 & 30K.188.75 & 30K.1188.75 & 30K-188.75 & 30K.188.75 \\ \hline
+\texttt{street\_\allowbreak motorbike\_\allowbreak far} & 29-AE 466.41 & HEL66- & 29-HEL66L1 & L66E129-HE & 29-4EL66.L1 \\ \hline
+\texttt{xemau} & 60A-696.96 & G0A-696.96 & 60A-696.96 & 60A.696.95 & 460A.696.96 \\ \hline
+\texttt{xemau2} & 73A 149.53 & 731114953 & 73114953 & 73114953 & 73114953 \\ \hline
+\texttt{xemau3} & 37A 999.99 & 374999.99 & 37A999.99 & 37A999.99 & 37A999.99 \\ \hline
+\texttt{xemau4} & 34A-345.67 & 1341.34567 & 1344.34567 & 134434567 & 7334134567 \\ \hline
+\texttt{xemau5} & 30F-333.33 & B0F33333 & B0F33333 & B0F.33333 & B0F.33333 \\ \hline
+\end{tabular}
+\end{table}

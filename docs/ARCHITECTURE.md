@@ -1,7 +1,7 @@
 # Kiến trúc
 
 ```
-README.md, RELEASE_AUDIT.md
+CLAUDE.md, .claude/, README.md
 models/    checkpoint YOLO (không commit, xem docs/MODEL.md)
 backend/   detection · preprocessing · recognition · pipeline · tests/
 frontend/  app.py (Streamlit) -> import trực tiếp backend

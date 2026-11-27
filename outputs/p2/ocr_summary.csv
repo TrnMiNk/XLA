@@ -1,0 +1,5 @@
+﻿variant,n,exact_orig,exact_alnum,cer_orig,cer_alnum,mean_ocr_conf,empty_ocr,sec_ocr,sec_preprocess,cer_alnum_micro,end2end_alnum,EM_orig_rate,EM_alnum_rate
+raw,11,2,4,0.228,0.174,0.719,0,0.08,0.0,0.18,0.333,0.182,0.364
+gray,11,3,4,0.174,0.121,0.718,0,0.167,0.049,0.124,0.333,0.273,0.364
+enhanced,11,5,5,0.195,0.149,0.718,0,0.161,0.049,0.157,0.417,0.455,0.455
+binary,11,2,4,0.205,0.144,0.729,0,0.163,0.049,0.146,0.333,0.182,0.364

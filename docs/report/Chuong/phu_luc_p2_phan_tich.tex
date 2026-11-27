@@ -1,0 +1,51 @@
+\section{Phân tích chi tiết các trường hợp đúng và sai của phiên bản P2}
+\label{section:plP2}
+Hình~\ref{fig:examples} đặt cạnh nhau các phiên bản ảnh và chuỗi nhận dạng của bốn ảnh theo phiên bản P2. Ảnh ô tô chụp sau với biển hai dòng \texttt{30K 203.05} được đọc đúng ở ảnh gốc, CLAHE và Otsu, riêng phiên bản Grayscale thiếu chữ số đầu (\texttt{3K203.05}). Ảnh \texttt{xemau3} bị đọc sai ở ảnh gốc (\texttt{374999.99}, nhầm chữ \texttt{A} thành \texttt{4}) nhưng đúng ở cả ba phiên bản còn lại, một trường hợp mà tiền xử lý rõ ràng giúp ích. Ngược lại, ảnh \texttt{xemau4} sai ở cả bốn phiên bản; ảnh Otsu còn sinh thêm ký tự rác ở đầu chuỗi (\texttt{7334134567}) có thể do ngưỡng toàn cục gộp phần viền bên trái biển vào lớp chữ. Ảnh xe máy ở xa sai ở cả bốn phiên bản do biển nhỏ và mờ.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Hinhve/examples.png}
+\caption{Bốn ảnh cắt và kết quả OCR của bốn phiên bản; tiêu đề xanh là khớp chữ/số với nhãn, đỏ là sai.}
+\label{fig:examples}
+\end{figure}
+
+Các lỗi nhận dạng có thể gom thành bốn nhóm. Nhóm thứ nhất là nhầm ký tự có hình dạng gần giống nhau, như \texttt{3} thành \texttt{B} (\texttt{B0F33333} thay cho \texttt{30F-333.33}), \texttt{6} thành \texttt{G} (\texttt{G0A-696.96} thay cho \texttt{60A-696.96}) hoặc \texttt{A} thành \texttt{1} (ảnh \texttt{xemau2}). Nhóm thứ hai là sai dấu phân cách: dấu gạch ngang bị đọc thành dấu chấm hoặc bị bỏ, nên chuỗi \texttt{30K-188.75} thường thành \texttt{30K.188.75}. Nhóm thứ ba là chất lượng ảnh kém do biển nhỏ, mờ hoặc nghiêng. Nhóm thứ tư là nhiễu do chính phép tiền xử lý, như ký tự rác ở mép ảnh Otsu hay ký tự bị chèn thêm ở ảnh xám và CLAHE.
+
+Có hai hạn chế về phương pháp cần lưu ý khi đọc các kết luận trên. Thứ nhất, do ảnh gốc không được thu phóng còn ba phiên bản kia được thu phóng, sự khác biệt giữa chúng không tách riêng được tác dụng của từng phép biến đổi. Thứ hai, với 11 ảnh, chênh lệch một ảnh làm đổi khoảng 9 điểm phần trăm EM, và sáu nhãn chưa được xác nhận. Do đó kết quả hỗ trợ nhận định rằng chưa có phép tiền xử lý nào tốt hơn ảnh gốc một cách rõ ràng và nhất quán trong tập này, chứ không chứng minh CLAHE hay phép nào khác là tốt nhất.
+
+
+Hình~\ref{fig:cer} cho biết lỗi tập trung ở một số ảnh chứ không trải đều. Ảnh xe máy ở xa có CER từ 0,33 đến 0,89 ở cả bốn phiên bản vì biển nhỏ và mờ, còn ảnh ô tô chụp nghiêng (\texttt{car\_\allowbreak rear\_\allowbreak angle\_\allowbreak vf8}) và ảnh \texttt{xemau4} có biển nghiêng cho CER từ 0,125 đến 0,375. Ngược lại, bốn ảnh ô tô chụp rõ (\texttt{car\_\allowbreak front\_\allowbreak vf8}, \texttt{car\_\allowbreak rear\_\allowbreak vf8}, \texttt{car\_\allowbreak street\_\allowbreak front} và \texttt{car\_\allowbreak street\_\allowbreak front\_\allowbreak far}) có CER bằng 0 ở ít nhất ba trong bốn phiên bản. Điều này cho thấy chất lượng ảnh cắt ảnh hưởng đến kết quả nhận dạng nhiều hơn việc chọn phép tiền xử lý.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{Hinhve/cer_per_image.png}
+\caption{CER (chỉ chữ và số) theo từng ảnh và từng phiên bản đầu vào; màu càng đỏ thì lỗi càng lớn.}
+\label{fig:cer}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Hinhve/ocr_variants.png}
+\caption{So sánh bốn phiên bản đầu vào của OCR: khớp toàn chuỗi (trái), CER trung bình (giữa) và độ tin cậy OCR trung bình (phải).}
+\label{fig:variants}
+\end{figure}
+
+Hình~\ref{fig:variants} vẽ lại các số liệu của Bảng~\ref{tab:ocr} ở phiên bản P2: CLAHE có số ảnh khớp toàn chuỗi cao nhất, Grayscale có CER thấp nhất, và độ tin cậy OCR trung bình gần như bằng nhau giữa bốn phiên bản nên không phân biệt được phiên bản tốt hơn.
+
+Vì sáu trong mười một nhãn chưa được xác nhận, Bảng~\ref{tab:ocr5} báo cáo riêng năm ảnh ô tô có nhãn đọc từ ảnh rõ nét. Trên tập con này, CLAHE cho kết quả tốt nhất về CER (0,025) và khớp toàn chuỗi khi giữ dấu (4/5), còn ảnh gốc và CLAHE cùng đạt 4/5 khi chỉ xét chữ và số. Tập con chỉ có năm ảnh nên xu hướng này không đủ để kết luận.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả trên năm ảnh ô tô có nhãn đọc từ ảnh rõ nét.}
+\label{tab:ocr5}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Phiên bản} & \textbf{EM giữ dấu} & \textbf{EM chữ/số} & \textbf{CER chữ/số} \\ \hline
+Crop gốc & 2/5 & 4/5 & 0,075 \\ \hline
+Grayscale & 1/5 & 2/5 & 0,100 \\ \hline
+CLAHE & 4/5 & 4/5 & 0,025 \\ \hline
+Otsu & 1/5 & 3/5 & 0,100 \\ \hline
+\end{tabular}
+\end{table}

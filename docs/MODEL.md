@@ -15,4 +15,4 @@
 - Không dùng YOLO COCO mặc định; không huấn luyện lại. Chưa cần phương án thay thế vì checkpoint tải và chạy được.
 
 ## Kết quả thử thật (chưa phải đo độ chính xác)
-Chỉ là quan sát thủ công trên một bộ ảnh nhỏ, bao gồm cả ảnh không được phân phối ở bản công khai; bản công khai không kèm kết quả đó. Model chưa được đo trên dữ liệu có nhãn bounding box.
+Xem mục P1.6 trong README (11/15 ảnh đúng, 2 bỏ sót, 1 false positive, đối chiếu bằng mắt). Model chưa được đo trên dữ liệu có nhãn.

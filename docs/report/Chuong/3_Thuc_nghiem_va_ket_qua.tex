@@ -1,0 +1,168 @@
+\documentclass[../BTL.tex]{subfiles}
+\begin{document}
+
+Chương~\ref{chapter:Related_works} đã trình bày các kỹ thuật và độ đo được dùng trong hệ thống. Chương này mô tả cách các kỹ thuật đó được cài đặt thành một ứng dụng chạy được, giới thiệu tập dữ liệu thử nghiệm, rồi phân tích kết quả phát hiện, nhận dạng và đầu cuối. Các mục~\ref{section:3.1} và~\ref{section:3.2} nói về kiến trúc và giao diện, mục~\ref{section:3.3} về dữ liệu, các mục~\ref{section:3.4} đến~\ref{section:3.7} về kết quả và thử nghiệm cải thiện OCR; phân tích các trường hợp đúng và sai của mốc P2 nằm ở phụ lục (mục~\ref{section:plP2}).
+
+\section{Kiến trúc và cài đặt hệ thống}
+\label{section:3.1}
+Ứng dụng gồm hai phần tách biệt: phần xử lý (backend) viết bằng Python và phần giao diện (frontend) viết bằng Streamlit \cite{streamlit2026docs}. Giao diện gọi trực tiếp các hàm Python của phần xử lý trong cùng một tiến trình, không có dịch vụ mạng riêng hay cơ sở dữ liệu. Luồng xử lý một ảnh được minh họa ở Hình~\ref{fig:pipeline}: ảnh tải lên được phát hiện biển số bằng YOLOv8, vùng biển được cắt ra, được tiền xử lý bằng OpenCV, rồi chuỗi ký tự được nhận dạng bằng EasyOCR và hiển thị cùng độ tin cậy.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Hinhve/pipeline.png}
+\caption{Luồng xử lý của hệ thống nhận diện biển số.}
+\label{fig:pipeline}
+\end{figure}
+
+Phần xử lý gồm bốn mô-đun, mỗi mô-đun đảm nhiệm một khâu để có thể kiểm thử riêng. Mô-đun phát hiện cài đặt ba cách tìm vùng biển: YOLOv8, contour và chọn vùng thủ công, đồng thời chuẩn hóa hộp bao về trong kích thước ảnh trước khi cắt. Mô-đun tiền xử lý nhận ảnh cắt và trả về ba ảnh trung gian mà không sửa ảnh đầu vào. Mô-đun nhận dạng bao bọc EasyOCR, ghép các đoạn chữ theo dòng và chuẩn hóa chuỗi mà không thay đổi ký tự mô hình đã đọc; mô-đun này còn kiểm tra chuỗi có khớp cấu trúc biển dân dụng phổ biến (hai chữ số mã tỉnh, chữ cái series, bốn hoặc năm chữ số) để đưa ra cảnh báo, và chỉ thêm dấu phân cách khi hiển thị chứ không sửa ký tự nào. Mô-đun pipeline nối các bước và trả về một cấu trúc kết quả gồm chế độ phát hiện, hộp bao, độ tin cậy phát hiện, ảnh cắt, các ảnh tiền xử lý và chuỗi nhận dạng, đồng thời trả về thông báo lỗi tường minh khi không phát hiện được biển số. Mô-đun đánh giá tính CER, khớp toàn chuỗi, precision, recall và $F_1$ từ nhãn thật.
+
+Bước tiền xử lý gồm các phép sau theo thứ tự. Ảnh cắt được thu phóng về chiều cao 120 điểm ảnh bằng nội suy bicubic, rồi chuyển sang ảnh xám theo công thức~\eqref{eq:gray}; ảnh này là phiên bản Grayscale. Ảnh xám tiếp tục được khử nhiễu non-local means rồi cân bằng bằng CLAHE với lưới $8\times 8$ và ngưỡng cắt 2,0, cho phiên bản CLAHE. Cuối cùng ảnh CLAHE được phân ngưỡng Otsu theo công thức~\eqref{eq:otsu}, cho phiên bản Otsu. Trong phiên bản P2, mốc đo ban đầu của báo cáo, ảnh cắt gốc được đưa vào OCR ở kích thước ban đầu còn ba phiên bản còn lại đều đã được thu phóng, nên sự khác biệt giữa ảnh gốc và ảnh xám bao gồm cả ảnh hưởng của việc thu phóng chứ không chỉ của việc chuyển sang ảnh xám. Phiên bản ứng dụng cuối cùng (P4.2) thêm vào hàm nhận dạng, trước khi gọi EasyOCR, ba bước chung cho cả bốn phiên bản đầu vào: tách mặt biển, hiệu chỉnh độ nghiêng và phóng ảnh có chiều cao dưới 160 điểm ảnh (mục~\ref{section:2.face}); các bước này được đo ở mục~\ref{section:3.7}. Trong báo cáo, P2 là mốc đo ban đầu, P4.1 là bước cải tiến chỉ gồm phóng ảnh và ghép dòng theo tung độ tâm, còn P4.2 là phiên bản cuối cùng, có thêm tách mặt biển và chỉnh nghiêng.
+
+Môi trường thực nghiệm là máy tính cá nhân chạy Windows 11 với CPU Intel Core i5-12500H và 15,7~GB bộ nhớ, không dùng GPU. Phần mềm gồm Python 3.13.7 (ngoài dải 3.10 đến 3.12 mà dự án đề ra ban đầu nhưng các thư viện vẫn cài và chạy được), OpenCV 5.1.0, Ultralytics 8.4.215, EasyOCR 1.7.2, PyTorch 2.15.0 bản CPU, Streamlit 1.67.0, NumPy 2.5.5 và pandas 3.1.1. Trọng số YOLOv8 được lấy từ một revision cố định của kho \texttt{yasirfaizahmed/license-plate-object-detection} trên Hugging Face, có kiểm tra giá trị băm SHA-256 và quét tệp pickle để loại trừ lời gọi hệ thống trước khi nạp \cite{yasir2025plate}. Trọng số có giấy phép Apache-2.0 theo mô tả của tác giả, trong khi thư viện Ultralytics có giấy phép AGPL-3.0, một điều kiện cần cân nhắc nếu sản phẩm được phân phối rộng hơn bài tập lớn này. Tệp trọng số không nằm trong kho mã nguồn.
+
+\section{Giao diện và chức năng}
+\label{section:3.2}
+Giao diện Streamlit, đặt tên PLATE VISION, dùng giao diện tối. Thanh bên gồm khu vực tải ảnh JPG hoặc PNG, khu vực chọn chế độ nhận diện (YOLO tự động, Contour dự phòng hoặc ROI thủ công), khu vực thiết lập ROI bằng hai thanh trượt theo phần trăm chiều ngang và chiều dọc của ảnh (chỉ hiện khi chọn ROI thủ công), và nút bắt đầu nhận diện. Chế độ ROI thủ công luôn được gắn nhãn \emph{ROI thủ công} để không bị nhầm với phát hiện tự động. Khi chế độ tự động không tìm thấy biển số, giao diện báo lỗi kèm gợi ý và không âm thầm chuyển sang chế độ khác. Đầu trang có hai huy hiệu phản ánh trạng thái thực: tệp trọng số YOLO có sẵn hay thiếu, và mô hình EasyOCR đã được nạp hay chưa.
+
+Sau khi nhận diện, bốn thẻ số liệu hiển thị chuỗi OCR trên ảnh cắt gốc (ghi rõ là chưa xác minh), độ tin cậy phát hiện, độ tin cậy OCR và thời gian xử lý của pipeline; các thẻ này không xuất hiện khi chưa có kết quả. Bên dưới là hai cột: ảnh gốc kèm hộp bao có chiều cao giới hạn và có thể xem kích thước lớn, và ảnh biển số cắt cùng chuỗi OCR nguyên bản. Giao diện phân biệt ba trạng thái: không phát hiện được biển số (báo lỗi), phát hiện được nhưng OCR không đọc được ký tự (cảnh báo), và OCR trả về chuỗi. Ở trạng thái thứ ba, giao diện không dùng màu xanh vì chưa có nhãn để xác minh; nó kiểm tra chuỗi có khớp cấu trúc biển dân dụng phổ biến hay không, nếu khớp thì hiển thị thêm chuỗi chuẩn hóa chỉ bổ sung dấu phân cách, nếu không khớp thì cảnh báo và không tự sửa ký tự. Khu vực phân tích có các thẻ Crop gốc, Grayscale, CLAHE, Otsu Threshold và So sánh OCR, trong đó bảng so sánh liệt kê chuỗi, độ tin cậy và kết quả kiểm tra cấu trúc của cả bốn phiên bản mà không chọn phiên bản nào theo độ tin cậy.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Hinhve/dashboard_detection.png}
+\caption{Giao diện PLATE VISION ở chế độ YOLO tự động: thanh bên, các thẻ số liệu (chuỗi OCR chưa xác minh, độ tin cậy phát hiện, độ tin cậy OCR, thời gian xử lý), ảnh gốc có hộp bao và ảnh biển số cắt cùng chuỗi OCR.}
+\label{fig:ui_detect}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{Hinhve/dashboard_ocr_analysis.png}
+\caption{Khu vực phân tích các bước xử lý ảnh (các thẻ Crop gốc, Grayscale, CLAHE, Otsu Threshold, So sánh OCR) và khu vực xuất kết quả của giao diện PLATE VISION.}
+\label{fig:ui_ocr}
+\end{figure}
+
+Người dùng có thể nhập một chuỗi sửa thủ công; chuỗi này chỉ được ghi vào một cột riêng của tệp CSV và không được tính là kết quả của mô hình trong mọi số liệu đánh giá. Kết quả có thể tải về dưới dạng CSV hoặc tệp ZIP chứa các ảnh, hoặc lưu vào thư mục kết quả. Mô hình EasyOCR được nạp một lần và dùng lại giữa các lần chạy lại giao diện, và kết quả xử lý được lưu đệm theo ảnh và vùng chọn nên việc đổi thẻ hiển thị không kích hoạt xử lý lại. Hình~\ref{fig:ui_detect} và Hình~\ref{fig:ui_ocr} là ảnh chụp giao diện thật khi xử lý ảnh \texttt{car\_rear\_vf8} ở chế độ YOLO tự động. Hình~\ref{fig:ui_detect} cho thấy thanh bên, bốn thẻ số liệu và hai cột kết quả: hộp bao màu xanh kèm độ tin cậy phát hiện $0{,}83$ trên ảnh gốc, ảnh biển số cắt và chuỗi OCR \texttt{30K203.05} có độ tin cậy $0{,}90$, trong một lần chạy mất $0{,}99$ giây (một lần chạy trên một máy, không phải giá trị trung bình). Dòng thông báo màu xanh dương nhấn mạnh rằng chuỗi chỉ được kiểm tra cấu trúc, chưa được xác minh với biển thật. Hình~\ref{fig:ui_ocr} cho thấy khu vực phân tích các bước xử lý ảnh với các thẻ Crop gốc, Grayscale, CLAHE, Otsu Threshold và So sánh OCR, ô nhập chuỗi sửa thủ công và ba nút xuất kết quả (tải CSV, tải ZIP, lưu vào thư mục \texttt{outputs}). Hai ảnh chỉ minh họa chức năng của giao diện trên một ca đọc đúng, không phải bằng chứng về độ chính xác. Giao diện đã được kiểm tra bằng bộ kiểm thử tự động của Streamlit mô phỏng thao tác tải ảnh và bấm nút, và bằng ảnh chụp từ trình duyệt không giao diện cho một số trạng thái, nhưng chưa được kiểm tra đầy đủ bằng thao tác thủ công trên trình duyệt.
+
+\section{Dữ liệu và cấu hình thử nghiệm}
+\label{section:3.3}
+Tập thử nghiệm gồm 15 ảnh, trong đó 13 ảnh có biển số hợp lệ và 2 ảnh không có biển hợp lệ. Mười ảnh lấy từ Wikimedia Commons theo giấy phép CC BY-SA, năm ảnh còn lại (\texttt{xemau}, \texttt{xemau2} đến \texttt{xemau5}) do người thực hiện bổ sung và hiện chưa ghi được nguồn và giấy phép, nên không được dùng như dữ liệu đã được cấp phép. Tập gồm 10 ảnh ô tô hoặc xe máy nguyên chiếc có biển rõ (một ảnh xe máy ở xa với biển rất nhỏ), 1 ảnh chỉ chứa biển, 1 ảnh xe máy biển nghiêng, 1 ảnh biển trưng bày và 1 ảnh không có biển; danh sách chi tiết kèm nhãn và nguồn nằm ở Bảng~\ref{tab:pl_images} trong phụ lục. Việc phân loại giúp tách riêng các tình huống khó, như ảnh chỉ chứa biển, biển nghiêng và biển trưng bày, khỏi tình huống thuận lợi là xe nguyên chiếc với biển rõ.
+
+
+
+Nhãn chuỗi biển số do người thực hiện đọc trực tiếp từ ảnh. Có 12 ảnh có nhãn chuỗi: 11 ảnh phát hiện được vùng biển và ảnh chỉ chứa biển. Ảnh xe máy biển nghiêng không đọc chắc được nên không có nhãn chuỗi. Trong 11 nhãn dùng cho đánh giá nhận dạng, sáu nhãn chưa được xác nhận lại: năm nhãn của ảnh \texttt{xemau*} là nhãn tạm, và nhãn của ảnh xe máy ở xa được đọc từ biển rất mờ nên không hoàn toàn chắc chắn. Vì vậy, các số liệu nhận dạng trong mục~\ref{section:3.5} được hiểu là kết quả sơ bộ; để thấy ảnh hưởng của nhãn chưa chắc chắn, mục này báo cáo thêm riêng năm ảnh ô tô có nhãn đọc từ ảnh rõ nét. Tập dữ liệu không có hộp bao chuẩn, nên đánh giá phát hiện được thực hiện ở mức ảnh và xác nhận vị trí hộp bằng cách quan sát; đây không phải phép đo IoU.
+
+Cấu hình phát hiện được cố định ở ngưỡng tin cậy $\tau=0{,}25$ và kích thước đầu vào 640 trước khi chạy đánh giá và không được điều chỉnh theo kết quả. Trong lần khảo sát sơ bộ, hai ngưỡng $\tau\in\{0{,}10;\,0{,}25\}$ và ba kích thước $\{640;\,960;\,1280\}$ được thử: hạ ngưỡng không tìm thêm phát hiện đúng nào trên ảnh xe, còn kích thước 1280 sinh thêm hộp thừa trên một số ảnh, nên cấu hình mặc định được giữ nguyên. Việc đệm thêm 5 đến 10\% quanh hộp bao cũng được thử và không cải thiện nhất quán kết quả nhận dạng, nên không được áp dụng.
+
+\section{Kết quả phát hiện biển số}
+\label{section:3.4}
+Bảng~\ref{tab:detection} trình bày số lượng TP, FP, FN, TN ở mức ảnh, tính trên toàn bộ 15 ảnh, không loại bỏ ảnh nào mà hệ thống xử lý sai. Trên toàn tập, hệ thống đạt $TP=11$, $FP=1$, $FN=2$ và $TN=1$, tương ứng $P=11/12\approx 0{,}917$, $R=11/13\approx 0{,}846$ và $F_1\approx 0{,}880$ theo công thức~\eqref{eq:prf}. Các giá trị này không phải mAP.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả phát hiện của YOLOv8 ($\tau=0{,}25$, kích thước 640), đánh giá ở mức ảnh.}
+\label{tab:detection}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Loại ảnh} & \textbf{n} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{TN} \\ \hline
+Xe nguyên chiếc, biển rõ & 10 & 10 & 0 & 0 & 0 \\ \hline
+Xe máy ở xa & 1 & 1 & 0 & 0 & 0 \\ \hline
+Ảnh chỉ chứa biển & 1 & 0 & 0 & 1 & 0 \\ \hline
+Xe máy biển nghiêng & 1 & 0 & 0 & 1 & 0 \\ \hline
+Biển trưng bày & 1 & 0 & 1 & 0 & 0 \\ \hline
+Không có biển & 1 & 0 & 0 & 0 & 1 \\ \hline
+\textbf{Toàn tập} & \textbf{15} & \textbf{11} & \textbf{1} & \textbf{2} & \textbf{1} \\ \hline
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:detection} cho thấy hệ thống phát hiện đúng cả 10 ảnh xe nguyên chiếc có biển rõ và ảnh xe máy ở xa, với độ tin cậy phát hiện từ 0,70 đến 0,88 (trung bình 0,80). Hai trường hợp bỏ sót là ảnh chỉ chứa biển, có bố cục khác với cảnh xe có biển chiếm một phần nhỏ khung hình, và ảnh xe máy có biển nghiêng nhiều; do không có thông tin chi tiết về dữ liệu huấn luyện của checkpoint, báo cáo chỉ ghi nhận hai tình huống này là khó đối với mô hình chứ không khẳng định nguyên nhân. Trường hợp nhận nhầm là tấm biển trưng bày ghi ``VF8'', có hình dạng và vị trí giống biển số nên mô hình cho độ tin cậy 0,72; ảnh không có biển được xử lý đúng. Hình~\ref{fig:detect} minh họa hai ca đúng, ca nhận nhầm và ca bỏ sót.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{Hinhve/detect_examples.png}
+\caption{Ví dụ phát hiện thực tế: hai ảnh trên phát hiện đúng; ảnh dưới bên trái là nhận nhầm biển trưng bày; ảnh dưới bên phải là bỏ sót biển xe máy nghiêng.}
+\label{fig:detect}
+\end{figure}
+
+Số liệu này cần được đọc cùng giới hạn của dữ liệu. Tập chỉ có 15 ảnh, chủ yếu là ô tô có biển rõ, trong đó nhiều ảnh cùng một dòng xe, nên các giá trị $P$ và $R$ có thể lạc quan so với ảnh đời thực. Mỗi ảnh chiếm khoảng 7 đến 8 điểm phần trăm của $R$, nên chênh lệch nhỏ không có ý nghĩa thống kê. Với phương án contour, hệ thống trả về một vùng trên 14 trong 15 ảnh, kể cả ảnh không có biển; chỉ bốn trong mười một ảnh ô tô cho chuỗi OCR khác rỗng, nên phương án này chỉ có vai trò dự phòng và không được đánh giá định lượng thêm. Về tốc độ, bước phát hiện của YOLOv8 mất trung bình 0,04 giây mỗi ảnh (lớn nhất 0,058 giây) trên CPU, sau khi mô hình đã được nạp.
+
+\section{Kết quả nhận dạng ký tự}
+\label{section:3.5}
+Đánh giá nhận dạng ở mục này là của phiên bản P2 và chạy trên 11 ảnh cắt do YOLOv8 phát hiện đúng và có nhãn chuỗi, với bốn phiên bản đầu vào cho cùng bộ nhận dạng và cùng cấu hình. Không phiên bản nào được chọn theo nhãn để làm đẹp kết quả. Bảng~\ref{tab:ocr} trình bày EM và CER trong hai cách chuẩn hóa, độ tin cậy OCR trung bình và thời gian.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả EasyOCR của phiên bản P2 (mốc ban đầu) trên 11 ảnh cắt (6 nhãn chưa xác nhận). EM: số ảnh khớp toàn chuỗi. CER: trung bình theo ảnh; ``micro'' là tổng lỗi trên tổng ký tự. ``Dấu'': giữ dấu phân cách; ``c/s'': chỉ chữ và số.}
+\label{tab:ocr}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Phiên bản} & \textbf{EM dấu} & \textbf{EM c/s} & \textbf{CER dấu} & \textbf{CER c/s} & \textbf{CER micro} & \textbf{Tin cậy} \\ \hline
+Crop gốc & 2/11 & 4/11 & 0,228 & 0,174 & 0,180 & 0,719 \\ \hline
+Grayscale & 3/11 & 4/11 & 0,174 & \textbf{0,121} & \textbf{0,124} & 0,718 \\ \hline
+CLAHE & \textbf{5/11} & \textbf{5/11} & 0,195 & 0,149 & 0,157 & 0,718 \\ \hline
+Otsu & 2/11 & 4/11 & 0,205 & 0,144 & 0,146 & 0,729 \\ \hline
+\end{tabular}
+\end{table}
+
+Về khớp toàn chuỗi, CLAHE có kết quả cao nhất ở cả hai cách chuẩn hóa (5/11), trong khi ba phiên bản còn lại đạt 4/11 khi chỉ xét chữ và số. Khoảng cách giữa hai cách chuẩn hóa ở ảnh gốc và Otsu (2/11 so với 4/11) cho thấy một phần lớn lỗi nằm ở dấu phân cách, nơi EasyOCR thường đọc dấu gạch ngang thành dấu chấm hoặc bỏ sót. Về CER, Grayscale thấp nhất, và cả ba phiên bản tiền xử lý đều thấp hơn ảnh gốc khi chỉ xét chữ và số. Tuy nhiên, các chênh lệch này đều nhỏ: số ảnh khớp chênh nhiều nhất 1 ảnh trong 11, và độ tin cậy OCR trung bình gần như bằng nhau giữa bốn phiên bản (từ 0,718 đến 0,729), nên độ tin cậy này không phân biệt được phiên bản tốt hơn.
+
+
+
+Vì sáu trong mười một nhãn chưa được xác nhận, kết quả riêng của năm ảnh ô tô có nhãn đọc từ ảnh rõ nét được báo cáo ở phụ lục (Bảng~\ref{tab:ocr5}): trên tập con này, CLAHE cho CER thấp nhất (0,025) và khớp giữ dấu cao nhất (4/5), còn ảnh gốc và CLAHE cùng đạt 4/5 khi chỉ xét chữ và số. Tập con chỉ có năm ảnh nên xu hướng này không đủ để kết luận.
+
+Lỗi nhận dạng tập trung ở một số ảnh chứ không trải đều giữa các ảnh; phân tích theo từng ảnh được trình bày ở phụ lục (Hình~\ref{fig:cer}).
+
+\section{Kết quả đầu cuối và thời gian xử lý}
+\label{section:3.6}
+Kết quả đầu cuối của phiên bản P2 tính trên 12 ảnh có nhãn chuỗi (11 ảnh đã phát hiện đúng cộng ảnh chỉ chứa biển, vốn bị bỏ sót ở bước phát hiện); ảnh bị bỏ sót được tính là sai. Khi chỉ xét chữ và số, số ảnh có chuỗi đúng toàn bộ là 4/12 (33\%) với ảnh gốc, Grayscale và Otsu, và 5/12 (42\%) với CLAHE. Khi giữ dấu phân cách, các giá trị là 2/12, 3/12, 5/12 và 2/12 theo thứ tự đó. Khoảng cách giữa tỉ lệ phát hiện (11/13 ở mức ảnh) và tỉ lệ đầu cuối (tối đa 5/12) cho thấy điểm nghẽn chính của hệ thống nằm ở bước nhận dạng chứ không phải bước phát hiện trên ảnh xe rõ nét.
+
+Về thời gian, trung bình mỗi ảnh cần 0,04 giây cho phát hiện và 0,049 giây cho cả bước tiền xử lý. Thời gian nhận dạng một ảnh là 0,080 giây với ảnh gốc và khoảng 0,16 đến 0,17 giây với ba phiên bản đã thu phóng, tức gấp khoảng hai lần. Nếu chỉ dùng một phiên bản, tổng thời gian ước tính là khoảng 0,12 giây với ảnh gốc và khoảng 0,25 giây với phiên bản đã tiền xử lý; con số này được cộng từ các thành phần đo riêng chứ không đo trực tiếp. Mọi giá trị là một lần chạy trên CPU sau khi mô hình đã được nạp, và không phải phép đo hiệu năng chuẩn.
+
+\section{Thử nghiệm cải thiện OCR bằng cắt mặt biển và hiệu chỉnh độ nghiêng}
+\label{section:3.7}
+Kết quả ở mục~\ref{section:3.5} cho thấy nhận dạng ký tự là khâu hạn chế hiệu năng đầu cuối, nên một đợt cải tiến tập trung vào khâu này được thực hiện. Báo cáo giữ nguyên số liệu P2 làm mốc ban đầu và so sánh với hai phiên bản kế tiếp trên cùng 11 ảnh cắt và cùng nhãn. P4.1 thêm hai thay đổi: phóng ảnh cắt có chiều cao dưới 160 điểm ảnh lên 160 điểm ảnh trước khi đưa vào OCR, và ghép các đoạn chữ theo tung độ tâm thay cho cách chia dòng cũ. P4.2, phiên bản ứng dụng cuối cùng, thêm tách mặt biển và hiệu chỉnh độ nghiêng trước bước phóng ảnh (mục~\ref{section:2.face}). Các bước này nằm trong hàm nhận dạng nên áp dụng cho cả bốn phiên bản đầu vào.
+
+\subsection{Chẩn đoán nguyên nhân sai}
+Trước khi thay đổi, các hộp chữ và chuỗi con do EasyOCR trả về được kiểm tra ở chế độ \texttt{detail=1, paragraph=False} trên các ảnh cắt, tách riêng bước tìm vùng chữ với bước nhận dạng. Hình~\ref{fig:p42diag} cho thấy bộ tìm vùng chữ cắt đúng hai dòng ở biển hai dòng và một dòng ở biển một dòng, nên thứ tự ghép dòng không phải nguyên nhân chính; lỗi nằm ở bước nhận dạng ký tự. Ở ảnh \texttt{xemau4}, biển hơi nghiêng và hộp chữ bắt đầu sớm hơn chữ đầu tiên, gần vùng tem ở mép trái, và kết quả là \texttt{8344.34567} thay vì \texttt{34A-345.67}. Ở ảnh \texttt{xemau2}, hộp của dòng trên không bao hết chữ \texttt{A}, nên dòng này chỉ được đọc là \texttt{73}. Với \texttt{car\_rear\_vf8}, hai hộp bao đúng hai dòng và chuỗi được đọc đúng. Đây chỉ là quan sát về hình dạng hộp, không phải bằng chứng về cơ chế bên trong của mô hình.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{Hinhve/p42_diag.png}
+\caption{Hộp vùng chữ (xanh) và chuỗi con do EasyOCR trả về trên ảnh cắt chưa tách mặt biển, phóng lên cao 160 điểm ảnh.}
+\label{fig:p42diag}
+\end{figure}
+
+\subsection{Các cấu hình đã thử}
+Bốn cách tiền xử lý hình học được thử, mỗi cách với bốn cấu hình EasyOCR, trên cùng 11 ảnh cắt và không dùng nhãn để chọn từng kết quả. Với cấu hình mặc định, chỉ phóng ảnh lên cao 160 điểm ảnh cho 7/11 ảnh khớp chữ và số (CER micro 0,101), phóng lên 240 điểm ảnh cho 6/11 (0,090), tách mặt biển rồi phóng 160 điểm ảnh cho 7/11 (0,079), và tách mặt biển, chỉnh nghiêng rồi phóng 160 điểm ảnh cho 8/11 (0,067). Giải mã \texttt{beamsearch} và điều chỉnh tương phản của EasyOCR cho cùng EM và CER như cấu hình mặc định, còn tăng phần đệm của hộp chữ (\texttt{add\_margin}=0,3) làm kết quả kém đi rõ rệt (2 đến 4 ảnh khớp). Việc bỏ phiếu giữa nhiều ứng viên chọn theo cấu trúc biển, tần suất và độ tin cậy không làm tăng số ảnh khớp (vẫn 8/11) trong khi tốn thêm hai đến bốn lần thời gian, nên không được áp dụng. Phương án thắng cuộc được chọn sau khi quan sát kết quả trên chính tập ảnh đang dùng để đánh giá; điều này được nêu lại ở phần giới hạn bên dưới.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{Hinhve/p42_pipeline.png}
+\caption{Các bước của P4.2 trên bốn ảnh cắt thật: crop gốc, mặt biển, sau chỉnh nghiêng, sau phóng ảnh và chuỗi EasyOCR. Hàng 1: đúng; hàng 2: đúng chữ và số; hàng 3 và 4: còn sai.}
+\label{fig:p42pipe}
+\end{figure}
+
+Hình~\ref{fig:p42pipe} minh họa quá trình này. Ảnh \texttt{car\_rear\_vf8} có biển rõ và thẳng, góc ước lượng bằng $0{,}0^{\circ}$ nên không bị xoay, và chuỗi \texttt{30K203.05} được đọc đúng cả trước lẫn sau cải tiến. Ảnh \texttt{xemau4} có góc ước lượng $-4{,}1^{\circ}$; chuỗi đổi từ \texttt{1341.34567} (P2) và \texttt{8344.34567} (P4.1) sang \texttt{34A.345.67} (P4.2), đúng khi chỉ xét chữ và số nhưng dấu gạch ngang bị đọc thành dấu chấm nên không khớp khi giữ dấu. Phần tem đỏ ở mép trái vẫn còn trong ảnh mặt biển, vì nó có cường độ gần với mặt biển, và phép cắt chỉ bớt vài điểm ảnh; do đó với ảnh này không thể tách riêng đóng góp của từng bước. Ảnh \texttt{xemau2} vẫn sai (\texttt{73414953}, chữ \texttt{A} bị đọc thành \texttt{4}): góc ước lượng bằng $0{,}0^{\circ}$ nên không có phép xoay nào, trong khi biển bị méo phối cảnh mà phép xoay đơn không xử lý được. Ảnh \texttt{xemau5} cũng còn sai (\texttt{BF33333}), tệ hơn một ký tự so với P2 (\texttt{B0F33333}).
+
+\subsection{So sánh P2, P4.1 và P4.2}
+Trước khi so sánh cần làm rõ hai cách tổng hợp CER. Bảng~\ref{tab:ocr} ở mục~\ref{section:3.5} ghi CER chữ và số của ảnh gốc bằng $0{,}174$, là CER macro, tức trung bình của 11 giá trị CER theo từng ảnh. Số $0{,}180$ ở Bảng~\ref{tab:p42_cer} là CER micro theo công thức~\eqref{eq:cer2}, bằng $16$ lỗi chia $89$ ký tự chuẩn. Hai số được tính từ cùng một kết quả OCR và chỉ khác công thức tổng hợp: macro cho mỗi ảnh cùng trọng số, micro cho mỗi ký tự cùng trọng số, nên chuỗi dài nhất (biển xe máy có chín ký tự chữ và số) có ảnh hưởng khác nhau trong hai cách. Các bảng dưới đây báo cả hai.
+
+\input{Chuong/bang_p42}
+
+Bảng~\ref{tab:p42_count} cho thấy số ảnh khớp toàn chuỗi tăng từ P2 qua P4.1 đến P4.2. Với ảnh gốc, khớp giữ dấu tăng từ 2/11 lên 6/11 rồi 7/11, khớp chữ và số tăng từ 4/11 lên 7/11 rồi 8/11. Số ảnh đúng đầu cuối, tính trên 12 ảnh có nhãn và coi ảnh bị bỏ sót là sai, tăng từ 4/12 (33\%) lên 7/12 (58\%) rồi 8/12 (67\%) với ảnh gốc và ảnh xám.  Cải tiến P4.2 so với P4.1 thể hiện ở ảnh gốc và ảnh xám, còn CLAHE và Otsu không đổi. Ở P4.2, ảnh gốc và ảnh xám đạt khớp chữ và số cao nhất (8/11), CLAHE 7/11 và Otsu thấp nhất (5/11); nhận xét ở mục~\ref{section:3.5} rằng CLAHE cho số ảnh khớp nhiều nhất chỉ đúng với P2, và khi các bước hình học đã được áp dụng cho mọi phiên bản thì CLAHE và Otsu không đem lại thêm lợi ích trong tập này.
+
+Bảng~\ref{tab:p42_cer} cho thấy CER giảm theo cả hai cách tổng hợp. Với ảnh gốc, CER micro giảm từ $0{,}180$ xuống $0{,}101$ rồi $0{,}067$; với ảnh xám từ $0{,}124$ xuống $0{,}090$ rồi $0{,}067$; với CLAHE và Otsu từ $0{,}157$ và $0{,}146$ xuống $0{,}101$ ở cả P4.1 và P4.2. Về thời gian, OCR một ảnh gốc mất $0{,}080$ giây ở P2, tăng lên $0{,}250$ giây ở P4.1 và $0{,}243$ giây ở P4.2, tức gấp khoảng ba lần do ảnh được phóng; ba phiên bản còn lại tăng từ khoảng $0{,}16$ giây lên khoảng $0{,}23$ đến $0{,}24$ giây. Việc thêm tách mặt biển và chỉnh nghiêng gần như không làm tăng thời gian so với P4.1. Thời gian là một lần chạy trên CPU, chưa phải phép đo hiệu năng chuẩn. Hình~\ref{fig:p42cmp} vẽ lại các số liệu chính của hai bảng này.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{Hinhve/p42_compare.png}
+\caption{So sánh P2, P4.1 và P4.2 theo bốn phiên bản đầu vào: số ảnh khớp toàn chuỗi chữ và số (trái) và CER micro chữ và số (phải), trên 11 ảnh cắt.}
+\label{fig:p42cmp}
+\end{figure}
+
+\subsection{Giới hạn của kết quả}
+Các kết quả trên chỉ là cải thiện đo được trong một mẫu nhỏ và không phải bằng chứng về khả năng tổng quát hóa. Chỉ có 11 ảnh cắt được dùng để đánh giá nhận dạng. Phiên bản P4.2 được lựa chọn sau khi quan sát kết quả của các cấu hình trên chính 11 ảnh này, và chưa có tập kiểm thử độc lập, nên số liệu có thể lạc quan hơn so với ảnh mới. Sáu trong mười một nhãn nhận dạng chưa được người dùng xác nhận. Các giá trị trong báo cáo không được hiểu là độ chính xác nhận diện của toàn bộ biển số xe Việt Nam. Cuối cùng, chuỗi mà người dùng sửa thủ công trong giao diện không được tính vào bất kỳ số liệu nào ở trên, vì các số liệu chỉ đo đầu ra của mô hình.
+
+Chương~\ref{chapter:conclusion} tổng kết đóng góp, hạn chế và hướng phát triển.
+
+\end{document}

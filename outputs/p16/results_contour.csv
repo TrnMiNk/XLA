@@ -1,0 +1,16 @@
+﻿found,image,method,box_xywh,det_conf,error,ocr_binary,ocr_conf_binary,ocr_conf_enhanced,ocr_conf_gray,ocr_conf_raw,ocr_enhanced,ocr_gray,ocr_raw,sec_total
+True,car_front_vf8.jpg,contour,"(448, 410, 202, 99)",,,30K203.05,0.983,0.966,0.987,0.794,30K203.05,3K203.05,30K203.05,5.27
+True,car_rear_angle_vf8.jpg,contour,"(149, 20, 507, 167)",,,,0.0,0.0,0.0,0.0,,,,0.83
+True,car_rear_vf8.jpg,contour,"(201, 17, 672, 198)",,,,0.0,0.0,0.0,0.0,,,,0.97
+True,car_showroom_vf8.jpg,contour,"(344, 432, 632, 353)",,,10,0.312,0.0,0.0,0.997,,,VF8,1.01
+True,car_street_front.jpg,contour,"(443, 166, 154, 73)",,,,0.0,0.0,0.0,0.0,,,,0.46
+True,car_street_front_far.jpg,contour,"(709, 30, 283, 280)",,,,0.0,0.0,0.0,0.0,,,,0.51
+False,hcm.jpg,contour,,,Không phát hiện được vùng biển số,,,,,,,,,0.01
+True,motorbike_tilted.jpg,contour,"(496, 0, 784, 250)",,,,0.0,0.0,0.0,0.0,,,,1.06
+True,street_motorbike_far.jpg,contour,"(127, 0, 190, 102)",,,,0.0,0.0,0.0,0.0,,,,0.44
+True,vf6.jpg,contour,"(0, 0, 325, 122)",,,,0.0,0.0,0.0,0.0,,,,0.63
+True,xemau.jpg,contour,"(223, 315, 204, 45)",,,60A-696.96,0.854,0.621,0.921,0.896,60A-696.96,60A-696.96,60A-696.96,0.97
+True,xemau2.jpg,contour,"(105, 82, 307, 71)",,,,0.0,0.0,0.0,0.0,,,,0.8
+True,xemau3.jpg,contour,"(70, 143, 475, 181)",,,499900,0.618,0.429,0.2,0.453,Y99990,198099,374990.99,0.89
+True,xemau4.jpg,contour,"(330, 52, 139, 58)",,,,0.0,0.0,0.0,0.0,,,,0.44
+True,xemau5.jpg,contour,"(153, 75, 366, 138)",,,,0.0,0.0,0.0,0.0,,,,0.58

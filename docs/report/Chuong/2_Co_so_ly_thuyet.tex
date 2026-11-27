@@ -1,0 +1,106 @@
+\documentclass[../BTL.tex]{subfiles}
+\begin{document}
+
+Chương~\ref{chapter:Introduction} đã nêu bài toán và hướng giải quyết gồm phát hiện vùng biển số, tiền xử lý ảnh và nhận dạng ký tự. Chương này trình bày cơ sở lý thuyết của từng khâu theo đúng các kỹ thuật được dùng trong hệ thống: biểu diễn ảnh và lọc nhiễu (mục~\ref{section:2.2}), CLAHE và phân ngưỡng Otsu (mục~\ref{section:2.3}), phát hiện đường viền (mục~\ref{section:2.4}), tách mặt biển, hiệu chỉnh độ nghiêng và phóng ảnh (mục~\ref{section:2.face}), YOLOv8 (mục~\ref{section:2.5}), EasyOCR (mục~\ref{section:2.6}) và các độ đo đánh giá (mục~\ref{section:2.7}).
+
+\section{Tổng quan nhận diện biển số xe và xử lý ảnh số}
+\label{section:2.1}
+Một ảnh số đơn sắc được biểu diễn bằng hàm rời rạc $f(x,y)$ với $x,y$ là chỉ số điểm ảnh và giá trị $f$ là mức xám thuộc $\{0,1,\dots,L-1\}$, thường $L=256$ \cite{gonzalez2018digital}. Ảnh màu gồm ba kênh tương ứng ba thành phần màu. Thư viện OpenCV \cite{bradski2000opencv} lưu ảnh màu theo thứ tự xanh dương, xanh lá, đỏ (BGR), khác với thứ tự RGB của nhiều thư viện hiển thị, nên hệ thống phải chuyển đổi tường minh ở biên giữa các thành phần.
+
+Bài toán nhận diện biển số thường được chia thành các giai đoạn nối tiếp: định vị vùng biển số trong ảnh, cắt và chuẩn hóa vùng đó, rồi nhận dạng chuỗi ký tự. Việc tách giai đoạn mang lại hai lợi ích. Một là mỗi giai đoạn có thể được thay bằng kỹ thuật khác mà không ảnh hưởng toàn bộ hệ thống. Hai là chất lượng của từng giai đoạn có thể được đo riêng, vì độ tin cậy của bộ phát hiện không phản ánh độ chính xác của bộ nhận dạng. Hệ thống trong bài tập lớn này theo đúng cách chia đó.
+
+\section{Ảnh xám và lọc nhiễu}
+\label{section:2.2}
+Ảnh xám được tính từ ảnh màu bằng tổ hợp tuyến tính các kênh. Với các kênh $R, G, B$, công thức thông dụng cho độ chói là
+\begin{equation}\label{eq:gray}
+I = 0{,}299\,R + 0{,}587\,G + 0{,}114\,B,
+\end{equation}
+trong đó trọng số lớn nhất ở kênh xanh lá phản ánh độ nhạy của mắt người với màu này. Việc chuyển sang ảnh xám giảm lượng dữ liệu cần xử lý và loại bỏ thông tin màu vốn không cần thiết cho việc phân biệt hình dạng ký tự.
+
+Nhiễu làm sai lệch giá trị điểm ảnh và có thể tạo ra các cạnh giả. Bộ lọc song phương (bilateral) làm trơn ảnh nhưng giữ cạnh, vì trọng số của mỗi điểm lân cận phụ thuộc đồng thời vào khoảng cách không gian và độ chênh lệch cường độ \cite{tomasi1998bilateral}. Bộ lọc này được dùng trước bước phát hiện cạnh trong phương án contour. Với ảnh biển số đã cắt, hệ thống dùng thuật toán khử nhiễu non-local means, trong đó mỗi điểm ảnh được thay bằng trung bình có trọng số của các điểm có vùng lân cận giống nó, kể cả những điểm ở xa \cite{buades2005nlm}. Tham số độ mạnh lọc càng lớn thì nhiễu giảm nhiều hơn nhưng chi tiết nhỏ như nét ký tự mảnh càng dễ bị làm mờ.
+
+\section{CLAHE và phân ngưỡng Otsu}
+\label{section:2.3}
+Cân bằng histogram biến đổi mức xám để phân bố cường độ trải đều hơn trên toàn dải. Gọi $r_k$ là mức xám thứ $k$, $n_j$ là số điểm ảnh có mức xám $r_j$ và $n$ là tổng số điểm ảnh, phép biến đổi cân bằng là
+\begin{equation}\label{eq:he}
+s_k = (L-1)\sum_{j=0}^{k} \frac{n_j}{n},
+\end{equation}
+với $s_k$ là mức xám mới của các điểm ảnh có mức xám $r_k$ \cite{gonzalez2018digital}. Cân bằng toàn cục như vậy có thể khuếch đại nhiễu ở vùng đồng nhất. CLAHE khắc phục bằng hai ý tưởng: chia ảnh thành các ô nhỏ và cân bằng histogram trong từng ô, đồng thời cắt các cột histogram vượt một ngưỡng (clip limit) rồi phân phối lại phần bị cắt, nhờ đó giới hạn mức khuếch đại độ tương phản \cite{zuiderveld1994clahe}. Hệ thống dùng lưới $8\times 8$ ô và ngưỡng cắt bằng 2,0.
+
+Phân ngưỡng chuyển ảnh xám thành ảnh nhị phân bằng một ngưỡng $t$. Phương pháp Otsu chọn $t$ để tối đa hóa phương sai giữa hai lớp điểm ảnh \cite{otsu1979threshold}. Gọi $\omega_0(t),\omega_1(t)$ là xác suất của lớp có mức xám không vượt quá $t$ và lớp còn lại, $\mu_0(t),\mu_1(t)$ là mức xám trung bình của hai lớp, ngưỡng tối ưu là
+\begin{equation}\label{eq:otsu}
+t^{*} = \arg\max_{t}\; \omega_0(t)\,\omega_1(t)\,\bigl[\mu_0(t)-\mu_1(t)\bigr]^2 .
+\end{equation}
+Phương pháp này hiệu quả khi histogram có hai đỉnh rõ, ví dụ chữ tối trên nền biển sáng. Khi ánh sáng không đều hoặc nền chứa viền, vùng tối, một ngưỡng toàn cục có thể gộp phần nền vào lớp chữ và sinh ký tự nhiễu ở mép ảnh, điều được quan sát trong thực nghiệm ở Chương~\ref{chapter:Experiment}.
+
+\section{Phát hiện đường viền}
+\label{section:2.4}
+Phương án phát hiện dự phòng của hệ thống dựa trên cạnh và đường viền. Bộ phát hiện cạnh Canny tính gradient cường độ, làm mảnh cạnh bằng triệt tiêu điểm không cực đại và nối cạnh bằng ngưỡng kép với truy vết trễ \cite{canny1986edge}. Từ ảnh cạnh, thuật toán theo dõi biên của Suzuki và Abe trích các đường viền của vùng liên thông nhị phân \cite{suzuki1985border}. Mỗi đường viền được xấp xỉ bằng hình chữ nhật bao $(x,y,w,h)$ và được lọc theo các điều kiện hình học: tỉ lệ $w/h$ nằm trong khoảng của biển số, diện tích chiếm một tỉ lệ hợp lý của ảnh và độ lấp đầy của đường viền so với hình chữ nhật bao đủ lớn. Trong các ứng viên còn lại, ứng viên có tích độ lấp đầy và diện tích lớn nhất được chọn.
+
+Cách tiếp cận này không cần dữ liệu huấn luyện nhưng chỉ dùng thông tin hình học, nên mọi vật thể có dạng chữ nhật như biển hiệu, cửa sổ hay khung cửa đều có thể bị nhận nhầm. Vì thế nó chỉ được dùng làm phương án đối chiếu hoặc dự phòng do người dùng chọn.
+
+\section{Tách mặt biển, hiệu chỉnh độ nghiêng và phóng ảnh}
+\label{section:2.face}
+Ảnh biển số do bộ phát hiện cắt ra gồm mặt biển nhưng thường kèm viền kim loại, tem hoặc một phần thân xe ở mép. Hệ thống xác định \emph{mặt biển} như vùng liên thông lớn nhất của phần ảnh chiếm đa số về cường độ. Ảnh xám được làm trơn bằng bộ lọc Gauss $3\times 3$ rồi phân ngưỡng Otsu theo công thức~\eqref{eq:otsu}; nếu số điểm trắng chiếm dưới một nửa thì ảnh nhị phân được đảo để mặt biển luôn là phần có giá trị 255. Ký tự tạo các lỗ đen trong mặt biển, nên ảnh nhị phân được xử lý bằng phép đóng rồi phép mở hình thái với phần tử cấu trúc $B$ là hình vuông cạnh $k=\max(3,\lfloor 0{,}12H\rfloor)$ làm lẻ, với $H$ là chiều cao ảnh cắt. Với phép giãn $\oplus$ và phép co $\ominus$, phép đóng và phép mở là
+\begin{equation}\label{eq:morph}
+A\bullet B=(A\oplus B)\ominus B,\qquad A\circ B=(A\ominus B)\oplus B,
+\end{equation}
+trong đó phép đóng lấp các lỗ nhỏ hơn $B$, tức các ký tự, còn phép mở loại các mảng nhỏ dính ở mép như tem hoặc viền hẹp \cite{gonzalez2018digital}. Đường viền ngoài có diện tích lớn nhất được tìm bằng thuật toán theo dõi biên \cite{suzuki1985border}, và ảnh được cắt theo hình chữ nhật bao của nó. Nếu hình chữ nhật này chiếm dưới 60\% diện tích ảnh cắt thì kết quả bị coi là không đáng tin và ảnh được giữ nguyên. Do ký tự nằm trong mặt biển nên phép cắt không loại bỏ ký tự. Giới hạn của cách làm này là phần tem hoặc viền có cường độ giống mặt biển vẫn bị giữ lại, vì chúng được phân ngưỡng cùng lớp với mặt biển.
+
+Góc nghiêng được ước lượng từ hình chữ nhật có diện tích nhỏ nhất bao quanh đường viền mặt biển \cite{freeman1975minarea}. Hàm tính hình chữ nhật này trả về tâm, hai cạnh $(r_w,r_h)$ và một góc; góc được quy về khoảng $(-45^{\circ},45^{\circ}]$ bằng cách cộng $90^{\circ}$ khi $r_w<r_h$ và trừ $90^{\circ}$ khi góc vượt $45^{\circ}$. Ảnh được xoay quanh tâm $(c_x,c_y)=(w/2,h/2)$ một góc $\theta$ (chiều dương là ngược chiều kim đồng hồ theo quy ước của OpenCV) bằng phép biến đổi afin
+\begin{equation}\label{eq:affine}
+\begin{bmatrix}x'\\y'\end{bmatrix}=
+\begin{bmatrix}\alpha & \beta & (1-\alpha)c_x-\beta c_y\\ -\beta & \alpha & \beta c_x+(1-\alpha)c_y\end{bmatrix}
+\begin{bmatrix}x\\y\\1\end{bmatrix},\qquad \alpha=\cos\theta,\ \beta=\sin\theta,
+\end{equation}
+với $(x,y)$ là tọa độ trong ảnh gốc và $(x',y')$ là tọa độ trong ảnh sau xoay. Ảnh đích có cùng kích thước với ảnh nguồn, giá trị nội suy dùng phép nội suy bicubic, và các điểm nằm ngoài biên lấy giá trị của điểm biên gần nhất. Hệ thống chỉ xoay khi $0{,}7^{\circ}\le|\theta|\le 15^{\circ}$: góc nhỏ hơn không đáng kể, còn góc lớn hơn bị coi là ước lượng không đáng tin, chẳng hạn khi biển bị méo phối cảnh. Một phép xoay đơn không sửa được méo phối cảnh, vốn cần phép biến đổi phối cảnh tám tham số mà hệ thống không sử dụng.
+
+Cuối cùng, ảnh có chiều cao $H$ nhỏ hơn 160 điểm ảnh được phóng với hệ số
+\begin{equation}\label{eq:scale}
+s=\frac{160}{H}
+\end{equation}
+trên cả hai trục, bằng nội suy bicubic, trong đó giá trị mỗi điểm mới là tổng có trọng số của 16 điểm lân cận với nhân tích chập bậc ba \cite{keys1981cubic}. Phép phóng không tạo thêm thông tin vốn không có trong ảnh gốc; mục đích của nó là đưa ký tự về kích thước đủ lớn trong ảnh mà bộ nhận dạng xử lý. Thực nghiệm ở Chương~\ref{chapter:Experiment} cho thấy nhận dạng cải thiện khi chiều cao phóng từ 128 điểm ảnh trở lên và không cải thiện ở 96 điểm ảnh trở xuống. Cơ chế gây ra hiệu ứng này chưa được kiểm chứng riêng, nên báo cáo chỉ ghi nhận quan sát. Ảnh đã đủ cao không bị phóng để tránh làm mờ không cần thiết.
+
+\section{YOLOv8 và phát hiện đối tượng}
+\label{section:2.5}
+Phát hiện đối tượng là bài toán xác định đồng thời vị trí và lớp của các đối tượng trong ảnh. YOLO đặt bài toán này thành một phép hồi quy duy nhất: mạng nhận cả ảnh và dự đoán trực tiếp các hộp bao cùng xác suất lớp trong một lần lan truyền xuôi, nên khác với các phương pháp hai giai đoạn phải sinh vùng ứng viên trước \cite{redmon2016yolo}. Nhờ đó tốc độ suy luận cao, phù hợp với ứng dụng cần phản hồi nhanh. YOLOv8 là một phiên bản của họ này do Ultralytics phát triển và công bố \cite{jocher2023ultralytics}.
+
+Đầu ra của mạng là tập các hộp bao, mỗi hộp kèm điểm tin cậy. Mức chồng lấp giữa hai hộp $A$ và $B$ được đo bằng tỉ lệ giao trên hợp
+\begin{equation}\label{eq:iou}
+\mathrm{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|},
+\end{equation}
+trong đó $|\cdot|$ là diện tích \cite{everingham2010pascal}. Do nhiều hộp có thể cùng dự đoán một đối tượng, bước loại bỏ cực đại không tối đa (NMS) giữ hộp có điểm cao nhất và loại các hộp có IoU với nó vượt ngưỡng \cite{neubeck2006nms}. Sau NMS, các hộp có điểm tin cậy thấp hơn ngưỡng $\tau$ bị bỏ; trong hệ thống $\tau = 0{,}25$. Ngưỡng này điều chỉnh sự đánh đổi giữa hai loại sai sót: hạ $\tau$ làm tăng khả năng bắt được biển nhỏ hoặc mờ nhưng cũng tăng số phát hiện nhầm.
+
+Hệ thống dùng một checkpoint YOLOv8 một lớp \texttt{plate} do một tác giả công bố trên Hugging Face, được tinh chỉnh từ một tập dữ liệu biển số công khai và dùng nguyên trạng \cite{yasir2025plate}. Kích thước ảnh đầu vào của mạng được đặt là 640 điểm ảnh ở cạnh dài; ảnh được thu phóng về kích thước này khi suy luận, và tọa độ hộp trả về được quy đổi lại theo ảnh gốc. Điểm tin cậy của bộ phát hiện chỉ đo mức mô hình tin vào việc hộp chứa biển số, không đo mức đúng của chuỗi ký tự đọc được sau đó.
+
+\section{EasyOCR và nhận dạng ký tự}
+\label{section:2.6}
+EasyOCR là thư viện nhận dạng ký tự mã nguồn mở \cite{jaided2020easyocr}. Theo mô tả của thư viện, nó gồm hai thành phần: mô hình phát hiện vùng văn bản dựa trên CRAFT, vốn dự đoán vùng chứa ký tự và mức liên kết giữa các ký tự \cite{baek2019craft}, và mô hình nhận dạng theo kiến trúc mạng tích chập kết hợp mạng hồi quy, tương tự CRNN \cite{shi2017crnn}. Ảnh vùng văn bản được trích đặc trưng bằng mạng tích chập thành một chuỗi vector theo chiều ngang, mạng hồi quy mô hình hóa quan hệ giữa các vị trí, và phân loại thời gian kết nối (CTC) biến chuỗi dự đoán theo từng khung thành chuỗi ký tự \cite{graves2006ctc}. Với chuỗi quan sát $\mathbf{x}$ và nhãn $\ell$, CTC tính xác suất bằng cách cộng xác suất của mọi đường đi $\pi$ mà phép gộp ký tự lặp và ký tự trống $\mathcal{B}$ đưa về $\ell$:
+\begin{equation}\label{eq:ctc}
+p(\ell\mid\mathbf{x})=\sum_{\pi\in\mathcal{B}^{-1}(\ell)}\;\prod_{t=1}^{T} p(\pi_t\mid\mathbf{x}).
+\end{equation}
+
+Mô hình trả về từng đoạn văn bản kèm độ tin cậy; hệ thống lấy trung bình độ tin cậy của các đoạn. Thư viện cho phép giới hạn bảng ký tự được phép (allowlist), và hệ thống giới hạn ở chữ số, các chữ cái dùng trong biển số Việt Nam cùng dấu gạch ngang và dấu chấm. Hạn chế bảng ký tự giảm nhầm sang ký tự ngoài bảng nhưng không ngăn nhầm giữa các ký tự trong bảng có hình dạng gần giống nhau. Mô hình tiếng Anh được dùng vì biển số chỉ gồm chữ Latin không dấu và chữ số. Với biển hai dòng, EasyOCR trả về nhiều đoạn; hệ thống nhóm các đoạn thành dòng theo tung độ tâm của hộp, coi hai đoạn cùng dòng khi tâm chênh lệch không quá một nửa chiều cao chữ (độ dài cạnh trái của hộp tứ giác mà EasyOCR trả về), rồi sắp các dòng từ trên xuống và các đoạn trong từng dòng từ trái sang phải trước khi ghép.
+
+\section{Các độ đo đánh giá}
+\label{section:2.7}
+Đánh giá phát hiện ở mức ảnh phân mỗi ảnh vào một trong bốn nhóm: dương tính thật (TP) khi ảnh có biển hợp lệ và hộp nằm đúng biển, dương tính giả (FP) khi hệ thống báo phát hiện nhưng ảnh không có biển hợp lệ, âm tính giả (FN) khi ảnh có biển nhưng không có phát hiện, và âm tính thật (TN) khi ảnh không có biển và không có phát hiện. Từ đó
+\begin{equation}\label{eq:prf}
+P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN},\qquad F_1=\frac{2PR}{P+R},
+\end{equation}
+với $P$ là độ chính xác (precision), $R$ là độ phủ (recall) và $F_1$ là trung bình điều hòa của hai đại lượng \cite{powers2011evaluation}. Đây là các độ đo ở mức ảnh, khác với mAP của bài toán phát hiện đối tượng, vốn cần hộp bao chuẩn để tính IoU ở nhiều ngưỡng; bài tập lớn không có hộp bao chuẩn nên không tính mAP.
+
+Đánh giá nhận dạng so sánh chuỗi dự đoán $\hat{y}$ với chuỗi chuẩn $y$. Độ chính xác khớp toàn chuỗi (Exact Match, EM) là tỉ lệ ảnh mà $\hat{y}=y$. Tỉ lệ lỗi ký tự (CER) dựa trên khoảng cách chỉnh sửa Levenshtein, tức số phép thay thế, xóa và chèn tối thiểu để biến chuỗi này thành chuỗi kia \cite{levenshtein1966binary}:
+\begin{equation}\label{eq:cer}
+\mathrm{CER}(\hat{y},y)=\frac{S+D+I}{N}=\frac{d_{\mathrm{Lev}}(\hat{y},y)}{|y|},
+\end{equation}
+với $S$, $D$, $I$ lần lượt là số ký tự thay thế, bị xóa và bị chèn, $N=|y|$ là độ dài chuỗi chuẩn. CER có thể vượt 1 khi chuỗi dự đoán dài hơn nhiều so với chuỗi chuẩn, và bằng 1 khi chuỗi dự đoán rỗng. Khi tổng hợp qua $N$ ảnh có hai cách: trung bình CER của từng ảnh (macro) và tổng số lỗi chia tổng số ký tự chuẩn (micro),
+\begin{equation}\label{eq:cer2}
+\mathrm{CER}_{\mathrm{macro}}=\frac{1}{N}\sum_{i=1}^{N}\frac{d_i}{|y_i|},\qquad
+\mathrm{CER}_{\mathrm{micro}}=\frac{\sum_{i=1}^{N} d_i}{\sum_{i=1}^{N}|y_i|},
+\end{equation}
+với $d_i$ là khoảng cách chỉnh sửa của ảnh thứ $i$. Cách macro cho mỗi ảnh cùng trọng số, còn cách micro cho mỗi ký tự chuẩn cùng trọng số, nên hai giá trị khác nhau khi độ dài chuỗi chuẩn không bằng nhau; báo cáo dùng cả hai. Mọi phép so sánh được thực hiện trên hai dạng chuẩn hóa: dạng giữ dấu phân cách, chỉ bỏ khoảng trắng và viết hoa, và dạng chỉ giữ chữ cái và chữ số viết hoa. Cuối cùng, độ chính xác đầu cuối là tỉ lệ ảnh mà toàn bộ hệ thống, từ phát hiện đến nhận dạng, cho chuỗi đúng; ảnh bị bỏ sót biển được tính là sai.
+
+Chương~\ref{chapter:Related_works} đã trình bày các kỹ thuật và độ đo nền tảng. Chương~\ref{chapter:Experiment} áp dụng chúng vào hệ thống đã cài đặt và đo kết quả trên tập ảnh thử nghiệm.
+
+\end{document}
